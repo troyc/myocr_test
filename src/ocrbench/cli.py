@@ -10,6 +10,7 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
+from ocrbench.dataset import validate_dataset
 from ocrbench.models import EvalMode, RunnerName
 from ocrbench.runners import get_runner
 
@@ -160,10 +161,47 @@ def smoke(
 
 
 @app.command()
-def validate() -> None:
-    """Validate docs/, tasks/, and ground_truth/ datasets (Phase 2/3)."""
-    console.print("[yellow]validate is scheduled for Phase 2/3.[/yellow]")
-    raise typer.Exit(code=0)
+def validate(
+    root: Path = typer.Option(Path("."), "--root", help="Benchmark repository root directory"),
+    require_tasks: bool = typer.Option(
+        False,
+        "--require-tasks",
+        help="Fail if any manifest document is missing a task or ground_truth JSON file",
+    ),
+) -> None:
+    """Validate docs/, manifest.json, tasks/, and ground_truth/ datasets."""
+    res = validate_dataset(root, require_tasks=require_tasks)
+
+    table = Table(title="ocrbench dataset validation")
+    table.add_column("Metric", style="cyan")
+    table.add_column("Breakdown")
+
+    table.add_row("Documents", str(res.total_docs))
+    table.add_row("Tasks", str(res.tasks_count))
+    table.add_row("Ground truths", str(res.ground_truth_count))
+    table.add_row(
+        "By difficulty",
+        ", ".join(f"{k}: {v}" for k, v in res.by_difficulty.items()) or "-",
+    )
+    table.add_row(
+        "By medium",
+        ", ".join(f"{k}: {v}" for k, v in res.by_medium.items()) or "-",
+    )
+    table.add_row(
+        "By archetype",
+        ", ".join(f"{k}: {v}" for k, v in res.by_archetype.items()) or "-",
+    )
+    table.add_row("Warnings", str(len(res.warnings)))
+    table.add_row("Errors", f"[red]{len(res.errors)}[/red]" if res.errors else "[green]0[/green]")
+    console.print(table)
+
+    for w in res.warnings:
+        console.print(f"[yellow]warning:[/yellow] {w}")
+    for err in res.errors:
+        console.print(f"[red]error:[/red] {err}")
+
+    if res.errors:
+        raise typer.Exit(code=1)
 
 
 @app.command()

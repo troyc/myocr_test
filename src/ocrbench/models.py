@@ -79,6 +79,42 @@ class RunResult(BaseModel):
     raw_stderr: str = ""
 
 
+class DocManifestEntry(BaseModel):
+    """Single anonymized document entry in docs/manifest.json."""
+
+    doc_id: str
+    image_file: str
+    difficulty: Difficulty
+    medium: Medium
+    archetype: Archetype
+    format: Literal["JPEG", "PNG"]
+    width: int
+    height: int
+    bytes: int
+    sha256: str
+
+
+class DocManifest(BaseModel):
+    """Top-level anonymized document manifest."""
+
+    version: int = 1
+    count: int
+    documents: list[DocManifestEntry]
+
+
+class ValidationReport(BaseModel):
+    """Summary of dataset integrity and schema checks."""
+
+    total_docs: int = 0
+    tasks_count: int = 0
+    ground_truth_count: int = 0
+    by_difficulty: dict[str, int] = Field(default_factory=dict)
+    by_medium: dict[str, int] = Field(default_factory=dict)
+    by_archetype: dict[str, int] = Field(default_factory=dict)
+    errors: list[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+
 class ItemScore(BaseModel):
     """Score record for a single benchmark item (used in Phase 4)."""
 
