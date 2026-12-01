@@ -116,9 +116,64 @@ class ValidationReport(BaseModel):
 
 
 class ItemScore(BaseModel):
-    """Score record for a single benchmark item (used in Phase 4)."""
+    """Score record for a single benchmark item."""
 
     doc_id: str
+    archetype: Archetype
+    difficulty: Difficulty
+    medium: Medium
     score: float
+    parse_ok: bool = True
+    mode_violation: bool = False
     submetrics: dict[str, float] = Field(default_factory=dict)
     details: dict[str, Any] = Field(default_factory=dict)
+
+
+class RunMeta(BaseModel):
+    """Metadata describing a benchmark run."""
+
+    run_id: str
+    created_at: str
+    runner: RunnerName
+    model: str
+    effort: str | None = None
+    mode: EvalMode
+    doc_ids: list[str]
+    workers: int = 4
+    timeout_s: int = 120
+    retries: int = 1
+
+
+class GroupMetric(BaseModel):
+    """Aggregated score and parse rate for a subgroup."""
+
+    count: int
+    mean_score: float
+    parse_rate: float
+
+
+class RunSummary(BaseModel):
+    """Aggregated scorecard and per-item results for a benchmark run."""
+
+    run_id: str
+    runner: RunnerName
+    model: str
+    effort: str | None = None
+    mode: EvalMode
+    total_items: int
+    completed_items: int
+    parse_ok_count: int
+    parse_rate: float
+    mode_violation_count: int
+    overall_score: float
+    handwritten_score: float | None = None
+    printed_photo_score: float | None = None
+    mean_latency_s: float
+    median_latency_s: float
+    total_latency_s: float
+    total_tokens: int | None = None
+    total_cost_usd: float | None = None
+    by_difficulty: dict[str, GroupMetric] = Field(default_factory=dict)
+    by_medium: dict[str, GroupMetric] = Field(default_factory=dict)
+    by_archetype: dict[str, GroupMetric] = Field(default_factory=dict)
+    items: dict[str, ItemScore] = Field(default_factory=dict)

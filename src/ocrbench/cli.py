@@ -11,7 +11,15 @@ from rich.console import Console
 from rich.table import Table
 
 from ocrbench.dataset import validate_dataset
-from ocrbench.models import EvalMode, RunnerName
+from ocrbench.engine import execute_benchmark, load_summary, rescore_run, resolve_run_dir
+from ocrbench.models import Difficulty, EvalMode, RunnerName
+from ocrbench.report import (
+    format_comparison_markdown,
+    format_run_markdown,
+    render_comparison,
+    render_run_report,
+    write_comparison_csv,
+)
 from ocrbench.runners import get_runner
 
 app = typer.Typer(
@@ -23,7 +31,7 @@ console = Console()
 
 FAMILY_TREE_CACHE = Path("/home/dev/repos/family-tree/data/cache")
 
-DEFAULT_SMOKE_MODELS: dict[RunnerName, str | None] = {
+DEFAULT_MODELS: dict[RunnerName, str | None] = {
     "pi": None,
     "omp": None,
     "claude": "haiku",
@@ -103,7 +111,7 @@ def smoke(
 ) -> None:
     """Run a 1–2 document end-to-end smoke test against a runner CLI and model."""
     effective_timeout = timeout if timeout is not None else (120 if mode == "vision-only" else 300)
-    effective_model = model if model is not None else DEFAULT_SMOKE_MODELS[runner]
+    effective_model = model if model is not None else DEFAULT_MODELS[runner]
     adapter = get_runner(runner)
     tasks = SMOKE_TASKS[:limit]
 
@@ -221,28 +229,109 @@ def validate(
 
 
 @app.command()
-def run() -> None:
-    """Run the 40-document benchmark (Phase 4)."""
-    console.print("[yellow]run is scheduled for Phase 4.[/yellow]")
-    raise typer.Exit(code=0)
+def run(
+    runner: RunnerName = typer.Option(..., "--runner", "-r", help="Agent CLI: pi, omp, claude, or agy"),
+    model: Optional[str] = typer.Option(
+        None,
+        "--model",
+        "-m",
+        help="Model identifier (defaults to CLI configured model for pi/omp, haiku for claude, gemini-4-hydrogen-low for agy)",
+    ),
+    effort: Optional[str] = typer.Option(None, "--effort", "-e", help="Thinking/effort level"),
+    mode: EvalMode = typer.Option("vision-only", "--mode", help="vision-only or agentic"),
+    workers: int = typer.Option(4, "--workers", "-w", min=1, help="Concurrent evaluation workers"),
+    timeout: Optional[int] = typer.Option(
+        None,
+        "--timeout",
+        help="Per-document timeout in seconds (defaults to 120 for vision-only, 300 for agentic)",
+    ),
+    retries: int = typer.Option(1, "--retries", min=0, help="Retries on failed/unparseable items"),
+    run_id: Optional[str] = typer.Option(None, "--run-id", help="Custom run directory ID under results/"),
+    resume: Optional[str] = typer.Option(None, "--resume", help="Resume an existing run_id under results/"),
+    difficulty: Optional[list[str]] = typer.Option(
+        None, "--difficulty", "-d", help="Filter by difficulty tier: easy, medium, hard, extreme (repeatable)"
+    ),
+    docs: Optional[str] = typer.Option(None, "--docs", help="Comma-separated doc_ids (e.g. doc_01,doc_05)"),
+    limit: Optional[int] = typer.Option(None, "--limit", min=1, help="Maximum number of docs to run"),
+    root: Path = typer.Option(Path("."), "--root", help="Benchmark repository root directory"),
+) -> None:
+    """Run the 40-document OCR benchmark and write scored results."""
+    valid_diffs: set[str] = {"easy", "medium", "hard", "extreme"}
+    typed_diffs: list[Difficulty] | None = None
+    if difficulty:
+        bad = [d for d in difficulty if d not in valid_diffs]
+        if bad:
+            raise typer.BadParameter(f"Invalid difficulty: {', '.join(bad)}")
+        typed_diffs = difficulty  # type: ignore[assignment]
+
+    effective_timeout = timeout if timeout is not None else (120 if mode == "vision-only" else 300)
+    effective_model = model if model is not None else DEFAULT_MODELS[runner]
+    doc_list = [d.strip() for d in docs.split(",") if d.strip()] if docs else None
+
+    run_dir, summary = execute_benchmark(
+        root_dir=root,
+        runner_name=runner,
+        model=effective_model,
+        effort=effort,
+        mode=mode,
+        workers=workers,
+        timeout_s=effective_timeout,
+        retries=retries,
+        run_id=run_id,
+        resume_run_id=resume,
+        difficulties=typed_diffs,
+        doc_ids=doc_list,
+        limit=limit,
+        console=console,
+    )
+    console.print(f"[green]Saved run to:[/green] {run_dir}")
+    render_run_report(summary, console, show_items=False)
 
 
 @app.command()
-def score() -> None:
-    """Re-score an existing benchmark run offline (Phase 4)."""
-    console.print("[yellow]score is scheduled for Phase 4.[/yellow]")
-    raise typer.Exit(code=0)
+def score(
+    run_id: str = typer.Argument(..., help="Run ID under results/ or path to a run directory"),
+    root: Path = typer.Option(Path("."), "--root", help="Benchmark repository root directory"),
+    show_items: bool = typer.Option(False, "--show-items", help="Show per-document scores"),
+) -> None:
+    """Re-score an existing benchmark run offline against ground_truth/."""
+    run_dir = resolve_run_dir(root, run_id)
+    summary = rescore_run(root, run_dir)
+    console.print(f"[green]Re-scored:[/green] {run_dir / 'summary.json'}")
+    render_run_report(summary, console, show_items=show_items)
 
 
 @app.command()
-def report() -> None:
-    """Print detailed report for a benchmark run (Phase 4)."""
-    console.print("[yellow]report is scheduled for Phase 4.[/yellow]")
-    raise typer.Exit(code=0)
+def report(
+    run_id: str = typer.Argument(..., help="Run ID under results/ or path to a run directory"),
+    root: Path = typer.Option(Path("."), "--root", help="Benchmark repository root directory"),
+    show_items: bool = typer.Option(False, "--show-items", help="Include per-document breakdown"),
+    out: Optional[Path] = typer.Option(None, "--out", help="Write Markdown report to this file"),
+) -> None:
+    """Print detailed report for a benchmark run."""
+    run_dir = resolve_run_dir(root, run_id)
+    summary = load_summary(run_dir)
+    render_run_report(summary, console, show_items=show_items)
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(format_run_markdown(summary, show_items=show_items), encoding="utf-8")
+        console.print(f"[green]Wrote Markdown report:[/green] {out}")
 
 
 @app.command()
-def compare() -> None:
-    """Compare multiple benchmark runs side-by-side (Phase 4)."""
-    console.print("[yellow]compare is scheduled for Phase 4.[/yellow]")
-    raise typer.Exit(code=0)
+def compare(
+    run_ids: list[str] = typer.Argument(..., help="Two or more (or 1+) run IDs or directories to compare"),
+    root: Path = typer.Option(Path("."), "--root", help="Benchmark repository root directory"),
+    out: Optional[Path] = typer.Option(None, "--out", help="Write Markdown leaderboard to this file"),
+    csv_out: Optional[Path] = typer.Option(None, "--csv", help="Write CSV leaderboard to this file"),
+) -> None:
+    """Compare benchmark runs side-by-side."""
+    summaries = [load_summary(resolve_run_dir(root, rid)) for rid in run_ids]
+    render_comparison(summaries, console)
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(format_comparison_markdown(summaries), encoding="utf-8")
+        console.print(f"[green]Wrote Markdown leaderboard:[/green] {out}")
+    if csv_out is not None:
+        write_comparison_csv(summaries, csv_out)
+        console.print(f"[green]Wrote CSV leaderboard:[/green] {csv_out}")
