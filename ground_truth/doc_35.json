@@ -6,7 +6,7 @@
     "groom_name": "Fred J. Simmons",
     "bride_name": "Vertree Lovelle",
     "groom_birthplace": "Knoxville, TN",
-    "bride_birthplace": "Greeneville, TN",
+    "bride_birthplace": "Greenville, TN",
     "groom_father": "Wiley P. Simmons",
     "groom_mother": "Rhodie Hobson",
     "bride_father": "John Lovelle",
@@ -20,14 +20,14 @@
       "Knoxville, Tennessee"
     ],
     "bride_birthplace": [
-      "Greeneville Tenn",
-      "Greeneville, Tenn",
-      "Greeneville, Tenn.",
-      "Greeneville, Tennessee"
+      "Greenville Tenn",
+      "Greenville, Tenn",
+      "Greenville, Tenn.",
+      "Greenville, Tennessee"
     ]
   },
   "anchors": [],
   "case_sensitive": false,
   "verified_by": "visual_inspection",
-  "notes": "Verified from zoomed PIL crops of top, middle, and bottom sections. Both cursive and typed certificates write 'Vertree Lovelle' (without trailing 's') and 'Greeneville' (double 'e')."
+  "notes": "Verified from zoomed PIL crops of top, middle, and bottom sections. Both cursive and typed certificates write 'Vertree Lovelle' (without trailing 's'), and Wife's Place of Birth literally reads 'Greenville Tenn' (single 'e')."
 }

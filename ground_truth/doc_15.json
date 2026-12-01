@@ -71,7 +71,7 @@
         "name": "Julia A.",
         "birth_date": null,
         "death_date": "1858-07-19",
-        "age_at_death": "2- yrs., 7 mos., 5 days",
+        "age_at_death": "2-yrs., 7 mos., 5 days",
         "parents": "Mr. Roberts",
         "spouse": "Rev. E. Elliott"
       },
@@ -159,9 +159,11 @@
       "5 yrs"
     ],
     "rows[8].age_at_death": [
+      "2-yrs., 7 mos., 5 days.",
       "2- yrs., 7 mos., 5 days.",
+      "2- yrs., 7 mos., 5 days",
       "2- yrs, 7 mos, 5 days",
-      "2- yrs., 7 mos., 5 days"
+      "2 yrs., 7 mos., 5 days"
     ],
     "rows[8].parents": [
       "Roberts"
