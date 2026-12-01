@@ -14,7 +14,7 @@ def parse_pi_omp_ndjson(
     *,
     runner: RunnerName,
     doc_id: str,
-    model: str,
+    model: str | None,
     effort: str | None,
     mode: EvalMode,
     command: list[str],
@@ -82,13 +82,14 @@ def parse_pi_omp_ndjson(
 
     assistant_text = "\n".join(text_chunks).strip()
     usage = _extract_usage(final_msg)
+    resolved_model = _resolve_model(model, final_msg)
 
     if api_error:
         effective_exit = exit_code if exit_code != 0 else 1
         return RunResult(
             doc_id=doc_id,
             runner=runner,
-            model=model,
+            model=resolved_model,
             effort=effort,
             mode=mode,
             exit_code=effective_exit,
@@ -112,7 +113,7 @@ def parse_pi_omp_ndjson(
     return RunResult(
         doc_id=doc_id,
         runner=runner,
-        model=model,
+        model=resolved_model,
         effort=effort,
         mode=mode,
         exit_code=exit_code,
@@ -128,6 +129,19 @@ def parse_pi_omp_ndjson(
         raw_stdout=stdout,
         raw_stderr=stderr,
     )
+
+
+def _resolve_model(model: str | None, final_msg: dict[str, Any] | None) -> str:
+    if model:
+        return model
+    if final_msg:
+        msg_model = final_msg.get("model")
+        provider = final_msg.get("provider")
+        if isinstance(msg_model, str) and msg_model:
+            if isinstance(provider, str) and provider and "/" not in msg_model:
+                return f"{provider}/{msg_model}"
+            return msg_model
+    return "default"
 
 
 def _extract_usage(msg: dict[str, Any] | None) -> UsageStats | None:

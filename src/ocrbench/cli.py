@@ -23,6 +23,13 @@ console = Console()
 
 FAMILY_TREE_CACHE = Path("/home/dev/repos/family-tree/data/cache")
 
+DEFAULT_SMOKE_MODELS: dict[RunnerName, str | None] = {
+    "pi": None,
+    "omp": None,
+    "claude": "haiku",
+    "agy": "gemini-4-hydrogen-low",
+}
+
 SMOKE_TASKS: list[dict[str, Any]] = [
     {
         "doc_id": "smoke_01",
@@ -78,7 +85,12 @@ SMOKE_TASKS: list[dict[str, Any]] = [
 @app.command()
 def smoke(
     runner: RunnerName = typer.Option(..., "--runner", "-r", help="Agent CLI: pi, omp, claude, or agy"),
-    model: str = typer.Option(..., "--model", "-m", help="Model identifier passed to the runner CLI"),
+    model: Optional[str] = typer.Option(
+        None,
+        "--model",
+        "-m",
+        help="Model identifier passed to the runner CLI (defaults to CLI configured model for pi/omp, haiku for claude, gemini-4-hydrogen-low for agy)",
+    ),
     effort: Optional[str] = typer.Option(None, "--effort", "-e", help="Thinking/effort level"),
     mode: EvalMode = typer.Option("vision-only", "--mode", help="vision-only or agentic"),
     timeout: Optional[int] = typer.Option(
@@ -91,19 +103,11 @@ def smoke(
 ) -> None:
     """Run a 1–2 document end-to-end smoke test against a runner CLI and model."""
     effective_timeout = timeout if timeout is not None else (120 if mode == "vision-only" else 300)
+    effective_model = model if model is not None else DEFAULT_SMOKE_MODELS[runner]
     adapter = get_runner(runner)
     tasks = SMOKE_TASKS[:limit]
 
-    table = Table(title=f"ocrbench smoke — {runner} ({model}) [{mode}]")
-    table.add_column("doc_id", style="cyan")
-    table.add_column("exit")
-    table.add_column("parse_ok")
-    table.add_column("latency")
-    table.add_column("tools")
-    table.add_column("violation")
-    table.add_column("tokens")
-    table.add_column("extracted_preview")
-
+    results = []
     failures = 0
     for item in tasks:
         src: Path = item["source_path"]
@@ -116,15 +120,27 @@ def smoke(
             image_path=src,
             task_prompt=item["prompt"],
             json_schema=item["json_schema"],
-            model=model,
+            model=effective_model,
             effort=effort,
             mode=mode,
             timeout_s=effective_timeout,
         )
-
+        results.append(res)
         if res.exit_code != 0 or not res.parse_ok or res.mode_violation:
             failures += 1
 
+    display_model = effective_model or (results[0].model if results else "default")
+    table = Table(title=f"ocrbench smoke — {runner} ({display_model}) [{mode}]")
+    table.add_column("doc_id", style="cyan")
+    table.add_column("exit")
+    table.add_column("parse_ok")
+    table.add_column("latency")
+    table.add_column("tools")
+    table.add_column("violation")
+    table.add_column("tokens")
+    table.add_column("extracted_preview")
+
+    for res in results:
         preview = (
             json.dumps(res.parsed_json, ensure_ascii=False)
             if res.parsed_json is not None

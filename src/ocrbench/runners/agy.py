@@ -23,7 +23,7 @@ class AgyRunner(BaseRunner):
         local_image: Path,
         task_prompt: str,
         json_schema: dict[str, Any],
-        model: str,
+        model: str | None,
         effort: str | None,
         mode: EvalMode,
         tmp_dir: Path,
@@ -39,13 +39,13 @@ class AgyRunner(BaseRunner):
             "agy",
             "--output-format",
             "stream-json",
-            "--model",
-            model,
             "--json-schema",
             json.dumps(json_schema),
             "--dangerously-skip-permissions",
             "--disable-slash-commands",
         ]
+        if model:
+            cmd.extend(["--model", model])
         if effort:
             cmd.extend(["--effort", effort])
         cmd.extend(["-p", prompt])
@@ -55,7 +55,7 @@ class AgyRunner(BaseRunner):
         self,
         *,
         doc_id: str,
-        model: str,
+        model: str | None,
         effort: str | None,
         mode: EvalMode,
         command: list[str],
@@ -66,6 +66,7 @@ class AgyRunner(BaseRunner):
     ) -> RunResult:
         tool_calls_by_step: dict[int, str] = {}
         result_obj: dict[str, Any] | None = None
+        init_model: str | None = None
         text_deltas: list[str] = []
 
         for raw_line in stdout.splitlines():
@@ -78,7 +79,11 @@ class AgyRunner(BaseRunner):
                 continue
 
             etype = event.get("event")
-            if etype == "step_update":
+            if etype == "init":
+                init_obj = event.get("init") or {}
+                if isinstance(init_obj.get("model"), str):
+                    init_model = init_obj["model"]
+            elif etype == "step_update":
                 su = event.get("step_update") or {}
                 if su.get("step_type") == "tool" and su.get("tool_name"):
                     idx = su.get("step_index")
@@ -122,11 +127,12 @@ class AgyRunner(BaseRunner):
             parse_error = parse_error or f"agy status={status}: {stderr or response_text}"
 
         usage = _extract_usage(result_obj)
+        resolved_model = model or init_model or "default"
 
         return RunResult(
             doc_id=doc_id,
             runner=self.name,
-            model=model,
+            model=resolved_model,
             effort=effort,
             mode=mode,
             exit_code=exit_code,

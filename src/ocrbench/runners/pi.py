@@ -23,7 +23,7 @@ class PiRunner(BaseRunner):
         local_image: Path,
         task_prompt: str,
         json_schema: dict[str, Any],
-        model: str,
+        model: str | None,
         effort: str | None,
         mode: EvalMode,
         tmp_dir: Path,
@@ -44,9 +44,9 @@ class PiRunner(BaseRunner):
             "--no-context-files",
             "--mode",
             "json",
-            "--model",
-            model,
         ]
+        if model:
+            cmd.extend(["--model", model])
         if effort:
             cmd.extend(["--thinking", effort])
         if mode == "vision-only":
@@ -60,7 +60,7 @@ class PiRunner(BaseRunner):
         self,
         *,
         doc_id: str,
-        model: str,
+        model: str | None,
         effort: str | None,
         mode: EvalMode,
         command: list[str],

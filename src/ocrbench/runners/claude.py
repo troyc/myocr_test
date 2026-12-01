@@ -23,7 +23,7 @@ class ClaudeRunner(BaseRunner):
         local_image: Path,
         task_prompt: str,
         json_schema: dict[str, Any],
-        model: str,
+        model: str | None,
         effort: str | None,
         mode: EvalMode,
         tmp_dir: Path,
@@ -43,8 +43,6 @@ class ClaudeRunner(BaseRunner):
             "--verbose",
             "--output-format",
             "stream-json",
-            "--model",
-            model,
             "--tools",
             tools,
             "--allowedTools",
@@ -53,6 +51,8 @@ class ClaudeRunner(BaseRunner):
             json.dumps(json_schema),
             "--dangerously-skip-permissions",
         ]
+        if model:
+            cmd.extend(["--model", model])
         if effort:
             cmd.extend(["--effort", effort])
         cmd.append(prompt)
@@ -62,7 +62,7 @@ class ClaudeRunner(BaseRunner):
         self,
         *,
         doc_id: str,
-        model: str,
+        model: str | None,
         effort: str | None,
         mode: EvalMode,
         command: list[str],
@@ -73,6 +73,7 @@ class ClaudeRunner(BaseRunner):
     ) -> RunResult:
         tool_calls: list[str] = []
         result_event: dict[str, Any] | None = None
+        init_model: str | None = None
         text_blocks: list[str] = []
 
         for raw_line in stdout.splitlines():
@@ -85,7 +86,10 @@ class ClaudeRunner(BaseRunner):
                 continue
 
             etype = event.get("type")
-            if etype == "assistant":
+            if etype == "system" and event.get("subtype") == "init":
+                if isinstance(event.get("model"), str):
+                    init_model = event["model"]
+            elif etype == "assistant":
                 msg = event.get("message") or {}
                 for block in msg.get("content") or []:
                     if not isinstance(block, dict):
@@ -128,12 +132,19 @@ class ClaudeRunner(BaseRunner):
         if is_error and parsed_json is None:
             parse_error = parse_error or f"Claude reported error: {result_text or stderr}"
 
+        resolved_model = model
+        if not resolved_model and result_event and isinstance(result_event.get("modelUsage"), dict):
+            keys = list(result_event["modelUsage"].keys())
+            if keys:
+                resolved_model = str(keys[0])
+        resolved_model = resolved_model or init_model or "default"
+
         usage = _extract_usage(result_event)
 
         return RunResult(
             doc_id=doc_id,
             runner=self.name,
-            model=model,
+            model=resolved_model,
             effort=effort,
             mode=mode,
             exit_code=exit_code,

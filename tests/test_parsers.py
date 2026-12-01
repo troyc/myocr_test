@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import unittest
+from pathlib import Path
 
 from ocrbench.prompts import extract_json_from_text
 from ocrbench.runners import get_runner
@@ -235,6 +236,87 @@ class TestRunnerParsers(unittest.TestCase):
         self.assertTrue(res.parse_ok)
         self.assertEqual(res.tool_calls, ["read_file", "run_command"])
         self.assertTrue(res.mode_violation)
+
+    def test_pi_and_omp_omit_model_flag_when_none(self) -> None:
+        schema = {"type": "object", "properties": {"a": {"type": "string"}}}
+        pi_cmd = get_runner("pi").build_command(
+            local_image=Path("/tmp/doc_01.jpg"),
+            task_prompt="Read",
+            json_schema=schema,
+            model=None,
+            effort=None,
+            mode="vision-only",
+            tmp_dir=Path("/tmp"),
+        )
+        omp_cmd = get_runner("omp").build_command(
+            local_image=Path("/tmp/doc_01.jpg"),
+            task_prompt="Read",
+            json_schema=schema,
+            model=None,
+            effort=None,
+            mode="vision-only",
+            tmp_dir=Path("/tmp"),
+        )
+        self.assertNotIn("--model", pi_cmd)
+        self.assertNotIn("--model", omp_cmd)
+
+    def test_ndjson_resolves_model_when_none(self) -> None:
+        runner = get_runner("pi")
+        lines = [
+            json.dumps(
+                {
+                    "type": "message_end",
+                    "message": {
+                        "role": "assistant",
+                        "stopReason": "stop",
+                        "provider": "openrouter",
+                        "model": "deepseek/deepseek-flash-latest",
+                        "content": [{"type": "text", "text": '{"names": ["Ada"]}'}],
+                    },
+                }
+            )
+        ]
+        res = runner.parse_stdout(
+            doc_id="smoke_01",
+            model=None,
+            effort=None,
+            mode="vision-only",
+            command=["pi"],
+            exit_code=0,
+            latency_s=1.0,
+            stdout="\n".join(lines),
+            stderr="",
+        )
+        self.assertTrue(res.parse_ok)
+        self.assertEqual(res.model, "deepseek/deepseek-flash-latest")
+
+        omp_lines = [
+            json.dumps(
+                {
+                    "type": "message_end",
+                    "message": {
+                        "role": "assistant",
+                        "stopReason": "stop",
+                        "provider": "llama.cpp",
+                        "model": "qwen3.8-flash-next-iq3_s",
+                        "content": [{"type": "text", "text": '{"names": ["Ada"]}'}],
+                    },
+                }
+            )
+        ]
+        omp_res = get_runner("omp").parse_stdout(
+            doc_id="smoke_01",
+            model=None,
+            effort=None,
+            mode="vision-only",
+            command=["omp"],
+            exit_code=0,
+            latency_s=1.0,
+            stdout="\n".join(omp_lines),
+            stderr="",
+        )
+        self.assertTrue(omp_res.parse_ok)
+        self.assertEqual(omp_res.model, "llama.cpp/qwen3.8-flash-next-iq3_s")
 
 
 if __name__ == "__main__":
