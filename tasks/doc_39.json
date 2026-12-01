@@ -1,0 +1,53 @@
+{
+  "doc_id": "doc_39",
+  "image_file": "doc_39.png",
+  "difficulty": "medium",
+  "medium": "handwritten",
+  "archetype": "field_extraction",
+  "prompt": "Extract the following fields from this World War II draft registration card: serial number, registrant's full name, place of residence (street, city, county, and state), telephone number, date of birth (formatted as YYYY-MM-DD), place of birth (county and state), name of person who will always know the registrant's address, employer's name and address, and place of employment or business. Return null for any blank or unwritten field, and use \"[illegible]\" only for truly unreadable text.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "serial_number": {
+        "type": "string"
+      },
+      "full_name": {
+        "type": "string"
+      },
+      "residence_address": {
+        "type": "string"
+      },
+      "telephone": {
+        "type": "string"
+      },
+      "date_of_birth": {
+        "type": "string"
+      },
+      "birthplace": {
+        "type": "string"
+      },
+      "contact_person": {
+        "type": "string"
+      },
+      "employer": {
+        "type": "string"
+      },
+      "place_of_employment": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serial_number",
+      "full_name",
+      "residence_address",
+      "telephone",
+      "date_of_birth",
+      "birthplace",
+      "contact_person",
+      "employer",
+      "place_of_employment"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "1942 WWII D.S.S. Form 1 registration card with light pencil/ink handwriting distinguishing employer office address from place of employment."
+}

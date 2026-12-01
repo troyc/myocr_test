@@ -1,0 +1,22 @@
+{
+  "doc_id": "doc_04",
+  "archetype": "field_extraction",
+  "expected": {
+    "full_name": "David V. Crosley",
+    "birth_date": "1893-09",
+    "death_date": "1951-12",
+    "epitaph": null,
+    "military_inscription": null
+  },
+  "acceptable_variants": {
+    "full_name": ["David V Crosley", "DAVID V. CROSLEY", "DAVID V CROSLEY"]
+  },
+  "anchors": [
+    "David V. Crosley",
+    "1893-09",
+    "1951-12"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed crop: marker reads 'DAVID V. CROSLEY / SEPT. 1893 / DEC. 1951' with floral ornament between dates and floral scroll border along bottom; no epitaph or military inscription."
+}

@@ -1,0 +1,49 @@
+{
+  "doc_id": "doc_14",
+  "image_file": "doc_14.jpg",
+  "difficulty": "easy",
+  "medium": "printed",
+  "archetype": "field_extraction",
+  "prompt": "Extract the following fields from this newspaper obituary for David Vere Crosley: deceased_name (full name), age (integer), address (street address), native_of (birthplace/hometown as printed), year_moved_to_long_beach (integer year), widow_name (first and middle name of surviving widow as printed), service_chapel (chapel name), and interment_cemetery (cemetery name). If any date field were present, format as YYYY-MM-DD (or YYYY-MM/YYYY if partial); use null for any blank or unwritten field, and \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "deceased_name": {
+        "type": ["string", "null"]
+      },
+      "age": {
+        "type": ["integer", "null"]
+      },
+      "address": {
+        "type": ["string", "null"]
+      },
+      "native_of": {
+        "type": ["string", "null"]
+      },
+      "year_moved_to_long_beach": {
+        "type": ["integer", "null"]
+      },
+      "widow_name": {
+        "type": ["string", "null"]
+      },
+      "service_chapel": {
+        "type": ["string", "null"]
+      },
+      "interment_cemetery": {
+        "type": ["string", "null"]
+      }
+    },
+    "required": [
+      "deceased_name",
+      "age",
+      "address",
+      "native_of",
+      "year_moved_to_long_beach",
+      "widow_name",
+      "service_chapel",
+      "interment_cemetery"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Two-column stitched newspaper obituary clipping."
+}

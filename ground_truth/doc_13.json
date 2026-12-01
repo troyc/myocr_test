@@ -1,0 +1,149 @@
+{
+  "doc_id": "doc_13",
+  "archetype": "table_household",
+  "expected": {
+    "rows": [
+      {
+        "line_number": 35,
+        "name": "Fred J. Simon",
+        "relationship": "Head",
+        "sex": "M",
+        "race": "W",
+        "age": 30,
+        "marital_status": "M",
+        "age_at_first_marriage": 21,
+        "birthplace": "Tennessee",
+        "father_birthplace": "Tennessee",
+        "mother_birthplace": "Tennessee",
+        "occupation_and_industry": "Telephone Co Lineman"
+      },
+      {
+        "line_number": 36,
+        "name": "Lockie Simon",
+        "relationship": "Wife H",
+        "sex": "F",
+        "race": "W",
+        "age": 31,
+        "marital_status": "M",
+        "age_at_first_marriage": 22,
+        "birthplace": "Tennessee",
+        "father_birthplace": "Virginia",
+        "mother_birthplace": "Tennessee",
+        "occupation_and_industry": "None"
+      },
+      {
+        "line_number": 37,
+        "name": "Lois Neal",
+        "relationship": "Niece",
+        "sex": "F",
+        "race": "W",
+        "age": 11,
+        "marital_status": "S",
+        "age_at_first_marriage": null,
+        "birthplace": "Tennessee",
+        "father_birthplace": "Tennessee",
+        "mother_birthplace": "Tennessee",
+        "occupation_and_industry": "None"
+      },
+      {
+        "line_number": 38,
+        "name": "Walter Neal",
+        "relationship": "Nephew",
+        "sex": "M",
+        "race": "W",
+        "age": 9,
+        "marital_status": "S",
+        "age_at_first_marriage": null,
+        "birthplace": "Tennessee",
+        "father_birthplace": "Tennessee",
+        "mother_birthplace": "Tennessee",
+        "occupation_and_industry": "Dry Cleaning Co Employee"
+      },
+      {
+        "line_number": 39,
+        "name": "Norman Simon",
+        "relationship": "Son",
+        "sex": "M",
+        "race": "W",
+        "age": 1,
+        "marital_status": "S",
+        "age_at_first_marriage": null,
+        "birthplace": "Tennessee",
+        "father_birthplace": "Tennessee",
+        "mother_birthplace": "Tennessee",
+        "occupation_and_industry": "None"
+      },
+      {
+        "line_number": 40,
+        "name": "Vertrees Lovell",
+        "relationship": "Sister in law",
+        "sex": "F",
+        "race": "W",
+        "age": 33,
+        "marital_status": "S",
+        "age_at_first_marriage": null,
+        "birthplace": "Tennessee",
+        "father_birthplace": "Virginia",
+        "mother_birthplace": "Tennessee",
+        "occupation_and_industry": "None"
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "rows[0].name": [
+      "Fred J Simon",
+      "Simon, Fred J",
+      "Simon, Fred J."
+    ],
+    "rows[0].occupation_and_industry": [
+      "Tellephone Co Lineman",
+      "Tellephone Co Leineman",
+      "Telephone Co Leineman",
+      "Telephone Co. Lineman",
+      "Telephone Co., Lineman"
+    ],
+    "rows[1].name": [
+      "Leockie Simon",
+      "Simon, Lockie",
+      "Simon, Leockie"
+    ],
+    "rows[1].relationship": [
+      "Wife"
+    ],
+    "rows[2].name": [
+      "Leois Neal",
+      "Neal, Lois",
+      "Neal, Leois"
+    ],
+    "rows[3].name": [
+      "Neal, Walter"
+    ],
+    "rows[3].occupation_and_industry": [
+      "Dry Cleanig Co Employee",
+      "Dry Cleaning Co. Employee",
+      "Dry Cleanig Co. Employee"
+    ],
+    "rows[4].name": [
+      "Simon, Norman"
+    ],
+    "rows[5].name": [
+      "Vertrees Leovell",
+      "Lovell, Vertrees",
+      "Leovell, Vertrees"
+    ],
+    "rows[5].relationship": [
+      "Sister-in-law"
+    ]
+  },
+  "anchors": [
+    "Fred J. Simon",
+    "Lockie Simon",
+    "Lois Neal",
+    "Walter Neal",
+    "Norman Simon",
+    "Vertrees Lovell"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed crops of doc_13.jpg (dwelling 310, family 311, lines 35-40). Enumerator literally wrote surname 'Simon' (lines 35, 39) and 'Norman' / 'Son' / 'M' (line 39). Enumerator's cursive capital L uses an extra lead-out loop before o/i (seen in Lockie/Leockie, Lois/Leois, Lovell/Leovell, and Lineman/Leineman). Line 38 visibly carries 'Dry Cleanig Co Employee' across Cols. 25-26."
+}

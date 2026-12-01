@@ -1,0 +1,58 @@
+{
+  "doc_id": "doc_22",
+  "image_file": "doc_22.jpg",
+  "difficulty": "easy",
+  "medium": "printed",
+  "archetype": "needle_search",
+  "prompt": "Search all three yearbook pages in this image for every student or athlete entry with the surname 'Gast'. Return them in left-to-right page order (Page Thirteen, Page Fifty-one, Page Forty-four). For each matching entry, extract 'name' (as printed), 'page' (the page label at the bottom of the page, e.g., 'Page Thirteen'), 'nickname' (if shown, else null), 'activities_or_role' (printed activities list or athletic title/position such as 'Co-Captain, Tackle', else null), and 'ambition' (if shown, else null). Use null for blank or unwritten fields, \"[illegible]\" for truly unreadable glyphs, and YYYY-MM-DD (or YYYY-MM / YYYY if partial) for any dates.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            },
+            "nickname": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "activities_or_role": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "ambition": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "page",
+            "nickname",
+            "activities_or_role",
+            "ambition"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "entries"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Multi-page printed yearbook spread needle search for surname Gast."
+}

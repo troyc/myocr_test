@@ -1,0 +1,44 @@
+{
+  "doc_id": "doc_29",
+  "archetype": "transcription",
+  "expected": {
+    "transcription": "MARRIAGE BOND.\nTHE COMMONWEALTH OF KENTUCKY.\nBe it Known, that we, Stephen Masterson as principal, and Robert J. Richardson, G. W. Masterson as surety, are jointly and severally bound to the Commonwealth of Kentucky, in the sum of One Hundred Dollars.\nThe Condition of this Bond is as follows:\nThat, whereas Marriage is intended to be solemnized between the above bound Stephen Masterson and Susan M. Gorman\nNow, if there is no lawful cause to obstruct said marriage, this bond shall be void, otherwise it shall remain in full force and effect.\nDated at Bardstown, Nelson County, this 23rd day of August 1866.\nStephen his X mark Masterson\nAttest.\nGeo Turner Clerk Nelson County Court.\nRobert J Richardson\nG W Masterson",
+    "anchors": {
+      "principal": "Stephen Masterson",
+      "bride": "Susan M. Gorman",
+      "surety_1": "Robert J. Richardson",
+      "surety_2": "G. W. Masterson",
+      "bond_date": "1866-08-23",
+      "bond_amount": "One Hundred Dollars",
+      "place": "Bardstown, Nelson County",
+      "clerk": "Geo Turner"
+    }
+  },
+  "acceptable_variants": {
+    "anchors.surety_1": [
+      "Robert J Richardson",
+      "Robert I. Richardson",
+      "Robert I Richardson"
+    ],
+    "anchors.surety_2": [
+      "G W Masterson"
+    ],
+    "anchors.clerk": [
+      "Geo. Turner",
+      "George Turner"
+    ]
+  },
+  "anchors": [
+    "Stephen Masterson",
+    "Susan M. Gorman",
+    "Robert J. Richardson",
+    "G. W. Masterson",
+    "1866-08-23",
+    "One Hundred Dollars",
+    "Bardstown, Nelson County",
+    "Geo Turner"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from 1:1 native crops of page 235. Clerk signature 'Geo Turner' is faint; Robert J. Richardson's signature middle initial resembles 'J' or 'I' without a descender while the body text clearly reads 'Robert J. Richardson'."
+}

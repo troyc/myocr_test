@@ -1,0 +1,31 @@
+{
+  "doc_id": "doc_28",
+  "archetype": "field_extraction",
+  "expected": {
+    "full_name": "BERTHA JEAN CROSLEY",
+    "inscription_label": "MOTHER",
+    "birth_date": "1892-06",
+    "death_date": "1966-01",
+    "emblem_organization": "Daughters of the American Revolution"
+  },
+  "acceptable_variants": {
+    "full_name": [
+      "Bertha Jean Crosley"
+    ],
+    "inscription_label": [
+      "Mother"
+    ],
+    "emblem_organization": [
+      "DAR",
+      "National Society Daughters of the American Revolution"
+    ]
+  },
+  "anchors": [
+    "BERTHA JEAN CROSLEY",
+    "1892-06",
+    "1966-01"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from marker crop: 'BERTHA JEAN CROSLEY / MOTHER / JUN. 1892 / JAN. 1966' with central circular spinning-wheel emblem partially reading '...TERS OF THE ...ERICAN REVOLUTION'."
+}

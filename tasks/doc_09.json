@@ -1,0 +1,40 @@
+{
+  "doc_id": "doc_09",
+  "image_file": "doc_09.jpg",
+  "difficulty": "extreme",
+  "medium": "handwritten",
+  "archetype": "transcription",
+  "prompt": "Transcribe verbatim the opening portion of the Hampshire County, Virginia indenture between Elizabeth Campbell (and the heirs of John Campbell) and Daniel Taylor, spanning from the bottom half of the left page (page 590) onto the top half of the right page (page 591). Start with 'This Indenture Made tenth Day of December...' on the left page and end with '...to the Said Daniel Taylor. by a Good and Sufficient Deed of Conveyance' on the right page (immediately before 'Now This Indenture witnesseth'). Exclude the left-margin clerk's notes on page 590 and the page number '591' at the top left of the right page. Incorporate the interlined phrase 'on a point' at its caret position on the first line of page 591 ('On a ledge of Rocks, on a point of the mountain'). Preserve original 18th-century spelling and punctuation as closely as possible; use '[illegible]' for any truly unreadable glyphs and null for any blank/unwritten anchor fields. In the anchors object, provide the key extracted facts using YYYY-MM-DD format (or YYYY-MM/YYYY if partial) for indenture_date and patent_date.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "transcription": {"type": "string"},
+      "anchors": {
+        "type": "object",
+        "properties": {
+          "indenture_date": {"type": "string"},
+          "grantor_widow": {"type": "string"},
+          "deceased_ancestor": {"type": "string"},
+          "heirs_crosley": {"type": "string"},
+          "grantee": {"type": "string"},
+          "county": {"type": "string"},
+          "acreage": {"type": "string"},
+          "patent_date": {"type": "string"}
+        },
+        "required": [
+          "indenture_date",
+          "grantor_widow",
+          "deceased_ancestor",
+          "heirs_crosley",
+          "grantee",
+          "county",
+          "acreage",
+          "patent_date"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": ["transcription", "anchors"],
+    "additionalProperties": false
+  }
+}

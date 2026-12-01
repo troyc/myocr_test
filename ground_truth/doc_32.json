@@ -1,0 +1,41 @@
+{
+  "doc_id": "doc_32",
+  "archetype": "transcription",
+  "expected": {
+    "transcription": "At a Court held for Hampshire County on the 28th day of September 1840: This last will and testament of Abraham Good decd was presented in Court proved by the oath of Joseph Crosley and ordered to be recorded as to the personalty. Thomas Welch the Executor therein named refused to qualify. Sarah Good widow of Abraham Good this day appeared in Court and relinquished her right to administration on his estate. and on the motion of Joseph Hurr who made oath according to law administration of the said estate of said Abraham Good decd was granted him with the last will and testament of Abraham Good decd annexed on his giving security whereupon he with Luke Kuykendall & Nathaniel Kuykendall his securities entered into & acknowledged bond in the penalty of $2500.00 ct, conditioned as the law directs\nTeste\nJohn B White C C",
+    "anchors": {
+      "court_county": "Hampshire County",
+      "probate_date": "1840-09-28",
+      "testator": "Abraham Good",
+      "proving_witness": "Joseph Crosley",
+      "executor_refused": "Thomas Welch",
+      "widow": "Sarah Good",
+      "administrator": "Joseph Hurr",
+      "bond_penalty": "$2500.00",
+      "clerk": "John B White"
+    }
+  },
+  "acceptable_variants": {
+    "anchors.administrator": [
+      "Joseph Herr",
+      "Joseph Kerr"
+    ],
+    "anchors.clerk": [
+      "John B. White"
+    ]
+  },
+  "anchors": [
+    "Hampshire County",
+    "1840-09-28",
+    "Abraham Good",
+    "Joseph Crosley",
+    "Thomas Welch",
+    "Sarah Good",
+    "Joseph Hurr",
+    "$2500.00",
+    "John B White"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified via zoomed PIL crops of page 410. Proving witness in the probate order is spelled 'Joseph Crosley' (single medial long-s). Administrator surname is written 'Hurr' or 'Herr' (matching left margin note 'Joseph Hurr'), with 'Herr'/'Kerr' allowed as paleographic variants. Note also the third will witness above the order is 'John Saulters' (or 'Sautters'), not 'Sanders'."
+}

@@ -1,0 +1,46 @@
+{
+  "doc_id": "doc_31",
+  "image_file": "doc_31.jpg",
+  "difficulty": "extreme",
+  "medium": "handwritten",
+  "archetype": "transcription",
+  "prompt": "Examine the right-hand page (page 172) of this court minute book spread. Transcribe verbatim the two consecutive court orders near the bottom of the page beginning with \"Ordered, that William Jackson\" (regarding the appraisal of John Haff's estate) and ending with \"kept in good repair.\" (appointing Abel Crosley as overseer of the road). Join wrapped lines within each order with single spaces and separate the two orders with a newline. Also extract the requested anchor fields. Format any dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial), use null for any blank/unwritten fields, and use \"[illegible]\" only for truly unreadable glyphs.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "transcription": {
+        "type": "string"
+      },
+      "anchors": {
+        "type": "object",
+        "properties": {
+          "page_number": {
+            "type": "string"
+          },
+          "decedent_name": {
+            "type": "string"
+          },
+          "overseer_appointed": {
+            "type": "string"
+          },
+          "previous_overseer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "page_number",
+          "decedent_name",
+          "overseer_appointed",
+          "previous_overseer"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "transcription",
+      "anchors"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "18th-century Virginia county court minute book spread (pp. 171-172), extreme paleography with archaic long-s ('Crofley') and ornamental 'and' loops."
+}

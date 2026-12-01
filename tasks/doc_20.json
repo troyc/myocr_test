@@ -1,0 +1,81 @@
+{
+  "doc_id": "doc_20",
+  "image_file": "doc_20.jpg",
+  "difficulty": "hard",
+  "medium": "handwritten",
+  "archetype": "table_household",
+  "prompt": "Extract all members of the Crosley household on lines 1–3 (house number 2810 Daisy Ave., dwelling unit serial number 2) from this 1950 U.S. Census population schedule. Expand the surname dash/ditto mark on lines 2–3 to 'Crosley, <Given Name>'. Format any dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial), use null for any blank or unwritten field, and use \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "line_number": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "relationship": {
+              "type": "string"
+            },
+            "race": {
+              "type": "string"
+            },
+            "sex": {
+              "type": "string"
+            },
+            "age": {
+              "type": "integer"
+            },
+            "marital_status": {
+              "type": "string"
+            },
+            "birthplace": {
+              "type": "string"
+            },
+            "activity_last_week": {
+              "type": ["string", "null"]
+            },
+            "hours_worked": {
+              "type": ["integer", "null"]
+            },
+            "occupation": {
+              "type": ["string", "null"]
+            },
+            "industry": {
+              "type": ["string", "null"]
+            },
+            "class_of_worker": {
+              "type": ["string", "null"]
+            }
+          },
+          "required": [
+            "line_number",
+            "name",
+            "relationship",
+            "race",
+            "sex",
+            "age",
+            "marital_status",
+            "birthplace",
+            "activity_last_week",
+            "hours_worked",
+            "occupation",
+            "industry",
+            "class_of_worker"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "1950 U.S. Census schedule with handwritten cursive entries, multi-line occupation/industry descriptions, and an enumerator coder mark overlapping line 1 marital status."
+}

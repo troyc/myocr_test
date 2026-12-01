@@ -1,0 +1,49 @@
+{
+  "doc_id": "doc_19",
+  "image_file": "doc_19.jpg",
+  "difficulty": "medium",
+  "medium": "printed",
+  "archetype": "needle_search",
+  "prompt": "Find all city directory entries with the exact surname 'Gast' (located between 'Gassman' and 'Gasteria Inc', excluding distinct surnames such as 'Gasteria', 'Gasthon', 'Gasting', 'Gastinger', and 'Gaston') in order of appearance. For each entry, extract name as 'Gast <Given/Initials>' (expanding the ditto mark '\"' to 'Gast'), spouse_or_status (text inside parentheses without parentheses, or null if absent), occupation (including employer if listed, or null if absent), residence_type ('h' or 'r' prefix before the street address), and address (the street address without the leading 'h'/'r' prefix, joining any hyphenated line wraps). Format any dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial), use null for any blank or unwritten field, and use \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "spouse_or_status": {
+              "type": ["string", "null"]
+            },
+            "occupation": {
+              "type": ["string", "null"]
+            },
+            "residence_type": {
+              "type": ["string", "null"]
+            },
+            "address": {
+              "type": ["string", "null"]
+            }
+          },
+          "required": [
+            "name",
+            "spouse_or_status",
+            "occupation",
+            "residence_type",
+            "address"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "entries"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Two-page printed city directory spread; the Gast block (26 entries) appears in column 1 of the right-hand page."
+}

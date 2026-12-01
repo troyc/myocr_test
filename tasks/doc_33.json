@@ -1,0 +1,52 @@
+{
+  "doc_id": "doc_33",
+  "image_file": "doc_33.jpg",
+  "difficulty": "easy",
+  "medium": "printed",
+  "archetype": "field_extraction",
+  "prompt": "Read the printed organizational chart on this page (oriented sideways on the scan) and extract the following fields: the printed page number, the main chart title, the name of the Vice President / General Manager, the name of the Director - Skybolt Systems Subdivision, the name of the Deputy Director, the name of the Manager / Planning Staff, the name of the Manager / Operations, and the person name listed in the Manager / Administration box (or null if no person is listed). Format any dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial), use null for any blank/unwritten fields, and use \"[illegible]\" only for truly unreadable glyphs.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "page_number": {
+        "type": "string"
+      },
+      "chart_title": {
+        "type": "string"
+      },
+      "vice_president_general_manager": {
+        "type": "string"
+      },
+      "subdivision_director": {
+        "type": "string"
+      },
+      "deputy_director": {
+        "type": "string"
+      },
+      "planning_staff_manager": {
+        "type": "string"
+      },
+      "operations_manager": {
+        "type": "string"
+      },
+      "administration_manager": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "page_number",
+      "chart_title",
+      "vice_president_general_manager",
+      "subdivision_director",
+      "deputy_director",
+      "planning_staff_manager",
+      "operations_manager",
+      "administration_manager"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Rotated printed organizational chart (page 209) with one intentionally blank manager box."
+}

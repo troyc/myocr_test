@@ -1,0 +1,26 @@
+{
+  "doc_id": "doc_10",
+  "archetype": "field_extraction",
+  "expected": {
+    "register_number": "1271",
+    "full_name": "Annie Davis",
+    "date_of_birth": "1846-01-21",
+    "age": "70 yrs 10 mos 28 ds",
+    "father_name": "Abraham Crossley",
+    "mother_maiden_name": "Elizabeth Holbert",
+    "date_of_death": "1917-12-19",
+    "cause_of_death": "Burns",
+    "date_of_burial": "1917-12-21"
+  },
+  "acceptable_variants": {
+    "age": [
+      "70 yrs. 10 mos. 28 ds.",
+      "70y 10m 28d",
+      "70 years 10 months 28 days"
+    ]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Harrison County, Clay District, Shinnston, WV death certificate #1271. Cause of death is 'Burns' with large statistical code '167' written across the cause box. Date of burial 'Dec. 21, 1917' has an 'X' mark over '1917'."
+}

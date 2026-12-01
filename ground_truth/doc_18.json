@@ -1,0 +1,45 @@
+{
+  "doc_id": "doc_18",
+  "archetype": "needle_search",
+  "expected": {
+    "entries": [
+      {
+        "name": "Crosley Chas D",
+        "address": "3728½ Kahlrt",
+        "phone": "EMersn 7-7986"
+      },
+      {
+        "name": "Crosley Wilford F",
+        "address": "Nichols Dr",
+        "phone": "EMersn 8-7438"
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "entries[0].name": [
+      "Chas D Crosley",
+      "Crosley, Chas D"
+    ],
+    "entries[0].address": [
+      "3728 1/2 Kahlrt",
+      "3728-1/2 Kahlrt",
+      "3728½ Kahlrt St",
+      "3728 1/2 Kahlert"
+    ],
+    "entries[1].name": [
+      "Wilford F Crosley",
+      "Crosley, Wilford F"
+    ]
+  },
+  "anchors": [
+    "Crosley Chas D",
+    "3728½ Kahlrt",
+    "EMersn 7-7986",
+    "Crosley Wilford F",
+    "Nichols Dr",
+    "EMersn 8-7438"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from original 520x220 image and 3x Lanczos upscaled crop. Both Crosley entries use 'EMersn' (with 'e'), unlike 'EMrsn' in Crosier W Frank above."
+}

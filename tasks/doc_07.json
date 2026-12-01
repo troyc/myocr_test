@@ -1,0 +1,44 @@
+{
+  "doc_id": "doc_07",
+  "image_file": "doc_07.jpg",
+  "difficulty": "hard",
+  "medium": "handwritten",
+  "archetype": "verification_negative",
+  "prompt": "Verify whether the person recorded on Line 30 (House No. 3463, Serial No. 19) of Sheet 2 of this 1950 U.S. Census schedule (Los Angeles County, California, E.D. 66-2164) is Leroy Joseph Crosley (born c. 1891 in Kansas, White). Set target_present to true only if Line 30 matches that target individual (consistent middle name/initial, race, ~59 years old in 1950, and Kansas birthplace), and false otherwise. In observed_entry, transcribe the exact details visibly recorded on Line 30 (columns 7–13 and 20a–20c). Use null for any blank/unwritten fields, '[illegible]' for truly unreadable glyphs, and YYYY-MM-DD (or YYYY-MM/YYYY if partial) for any dates.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "target_present": {"type": "boolean"},
+      "observed_entry": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "relationship": {"type": "string"},
+          "race": {"type": "string"},
+          "sex": {"type": "string"},
+          "age": {"type": "integer"},
+          "marital_status": {"type": "string"},
+          "birthplace": {"type": "string"},
+          "occupation": {"type": "string"},
+          "industry": {"type": "string"},
+          "class_of_worker": {"type": "string"}
+        },
+        "required": [
+          "name",
+          "relationship",
+          "race",
+          "sex",
+          "age",
+          "marital_status",
+          "birthplace",
+          "occupation",
+          "industry",
+          "class_of_worker"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": ["target_present", "observed_entry"],
+    "additionalProperties": false
+  }
+}

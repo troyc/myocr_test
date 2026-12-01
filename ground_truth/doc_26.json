@@ -1,0 +1,43 @@
+{
+  "doc_id": "doc_26",
+  "archetype": "verification_negative",
+  "expected": {
+    "target_present": false,
+    "observed_entry": {
+      "name": "Swango, Norma",
+      "relationship": "head",
+      "race": "W",
+      "sex": "F",
+      "age": 28,
+      "marital_status": "Nev.",
+      "birthplace": "Ky",
+      "occupation": "Public Stenographer",
+      "industry": "Public Stenographer",
+      "class_of_worker": "O"
+    }
+  },
+  "acceptable_variants": {
+    "observed_entry.name": [
+      "Norma Swango"
+    ],
+    "observed_entry.marital_status": [
+      "Nev",
+      "Never married"
+    ],
+    "observed_entry.birthplace": [
+      "Ky.",
+      "Kentucky"
+    ],
+    "observed_entry.industry": [
+      "Public Stenograph",
+      "Public Stenographe"
+    ]
+  },
+  "anchors": [
+    "Swango, Norma",
+    "Public Stenographer"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Line 21 at 4118 apt. 2 records Norma Swango (head, W, F, age 28, Nev., born Ky, Public Stenographer in own business 'O'), not Norma Simmons. In col 20b, the final letters of 'Public Stenographer' overlap slightly with 'O' in col 20c."
+}

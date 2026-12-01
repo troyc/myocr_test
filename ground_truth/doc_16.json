@@ -1,0 +1,60 @@
+{
+  "doc_id": "doc_16",
+  "archetype": "field_extraction",
+  "expected": {
+    "full_name": "Lockie Marry Simmons",
+    "sex": "Female",
+    "date_of_birth": "1899-10-28",
+    "date_of_death": "1935-06-22",
+    "residence_address": "1307 E. 5th Ave",
+    "father_name": "John R. Lavel",
+    "mother_maiden_name": "Sarah C. Coster",
+    "principal_cause_of_death": "Pneumonia, broncho terminal",
+    "burial_place": "Lynhurst Cem"
+  },
+  "acceptable_variants": {
+    "full_name": [
+      "Lockie Mary Simmons"
+    ],
+    "residence_address": [
+      "1307 E 5th Ave",
+      "1307 E. 5th Ave.",
+      "1307 E 5th Ave.",
+      "1307 E. 5th Ave St."
+    ],
+    "father_name": [
+      "John R Lavel",
+      "John R. Lovel",
+      "John R. Lovell"
+    ],
+    "mother_maiden_name": [
+      "Sarah C Coster",
+      "Sarah C. Caster",
+      "Sarah C Caster",
+      "Sarah C. Cooter",
+      "Sarah C Cooter"
+    ],
+    "principal_cause_of_death": [
+      "Pneumonia, broncho",
+      "Pneumonia, broncho, terminal",
+      "Pneumonia broncho terminal",
+      "Broncho pneumonia, terminal",
+      "Bronchopneumonia, terminal"
+    ],
+    "burial_place": [
+      "Lynhurst",
+      "Lynhurst Cemetery",
+      "Lynhurst Cem."
+    ]
+  },
+  "anchors": [
+    "Lockie Marry Simmons",
+    "1899-10-28",
+    "1935-06-22",
+    "John R. Lavel",
+    "Sarah C. Coster"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from full image and 4 quadrant + tight detail crops. 'Marry' is visibly spelled with double 'r'. Father's surname is written 'Lavel'; mother's surname looks like 'Coster' (or 'Caster'). 'broncho' and 'terminal' are in lighter pencil."
+}

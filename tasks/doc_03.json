@@ -1,0 +1,37 @@
+{
+  "doc_id": "doc_03",
+  "image_file": "doc_03.jpg",
+  "difficulty": "medium",
+  "medium": "printed",
+  "archetype": "needle_search",
+  "prompt": "Search this two-page 1926 city directory spread for all individual listings matching David L. Myers / Myer (including entries listed with initials 'D L' under MYERS or 'David L' under MYER / MYER-BRIDGES CO). Return matching entries in page reading order (column by column, top to bottom). For each matching entry, extract:\n- name: full name in 'Given [Middle] Surname' order, expanding the surname from the preceding surname block or ditto (\") (e.g., 'David L Myer', 'D L Myers')\n- occupation: abbreviated occupation verbatim as printed (e.g., 'chauf', 'opr'), or null if omitted\n- employer: employer or company name verbatim as printed, or null if not listed\n- residence_type: residence code verbatim as printed ('b', 'r', or 'rms'), or null if omitted\n- address: street address verbatim as printed\n\nFormat any dates as YYYY-MM-DD (or YYYY-MM / YYYY if partial), use null for blank or unwritten fields, and use \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "occupation": { "type": ["string", "null"] },
+            "employer": { "type": ["string", "null"] },
+            "residence_type": { "type": ["string", "null"] },
+            "address": { "type": ["string", "null"] }
+          },
+          "required": [
+            "name",
+            "occupation",
+            "employer",
+            "residence_type",
+            "address"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["entries"],
+    "additionalProperties": false
+  },
+  "notes": "Multi-column 1926 city directory spread with two entries for the same person under MYER and MYERS."
+}

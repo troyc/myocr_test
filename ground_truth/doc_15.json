@@ -1,0 +1,202 @@
+{
+  "doc_id": "doc_15",
+  "archetype": "table_household",
+  "expected": {
+    "rows": [
+      {
+        "name": "Abbie",
+        "birth_date": "1865",
+        "death_date": "1916",
+        "age_at_death": null,
+        "parents": null,
+        "spouse": null
+      },
+      {
+        "name": "Alice Jane",
+        "birth_date": null,
+        "death_date": "1858-07-18",
+        "age_at_death": null,
+        "parents": "Rev. E. Elliott and Julia A. Roberts",
+        "spouse": null
+      },
+      {
+        "name": "Celena W.",
+        "birth_date": "1841",
+        "death_date": "1932",
+        "age_at_death": null,
+        "parents": null,
+        "spouse": "T. S. Elliott"
+      },
+      {
+        "name": "Grace",
+        "birth_date": "1872",
+        "death_date": "1959",
+        "age_at_death": null,
+        "parents": "Mr. Kay",
+        "spouse": "William K. Elliott"
+      },
+      {
+        "name": "Irolibee",
+        "birth_date": null,
+        "death_date": "1854-08-12",
+        "age_at_death": "37 yrs., 8 mos., 8 days",
+        "parents": "Mr. Palmer",
+        "spouse": "R. Elliott"
+      },
+      {
+        "name": "Jessie Ann",
+        "birth_date": null,
+        "death_date": "1868-11-24",
+        "age_at_death": "7 yrs.",
+        "parents": null,
+        "spouse": null
+      },
+      {
+        "name": "John Wesley",
+        "birth_date": null,
+        "death_date": "1868-11-20",
+        "age_at_death": "5 yrs.",
+        "parents": "E. Elliott and M. E.",
+        "spouse": null
+      },
+      {
+        "name": "Joseph",
+        "birth_date": "1803-04-18",
+        "death_date": "1891-03-31",
+        "age_at_death": null,
+        "parents": null,
+        "spouse": null
+      },
+      {
+        "name": "Julia A.",
+        "birth_date": null,
+        "death_date": "1858-07-19",
+        "age_at_death": "2- yrs., 7 mos., 5 days",
+        "parents": "Mr. Roberts",
+        "spouse": "Rev. E. Elliott"
+      },
+      {
+        "name": "Margaret",
+        "birth_date": "1803-11-14",
+        "death_date": "1887-12-04",
+        "age_at_death": null,
+        "parents": null,
+        "spouse": "Jos. Elliott"
+      },
+      {
+        "name": "Mary",
+        "birth_date": null,
+        "death_date": "1854-07-23",
+        "age_at_death": "20 yrs., 1 mo., 14 days",
+        "parents": "Joseph Elliott",
+        "spouse": null
+      },
+      {
+        "name": "Mary E.",
+        "birth_date": "1833-10-28",
+        "death_date": "1906-10-17",
+        "age_at_death": null,
+        "parents": null,
+        "spouse": "Rev. Emmor Elliott"
+      },
+      {
+        "name": "Mary Jane",
+        "birth_date": null,
+        "death_date": "1854-08-20",
+        "age_at_death": "5 mos., 14 days",
+        "parents": "E. Elliott and M. J.",
+        "spouse": null
+      },
+      {
+        "name": "Mary Jane",
+        "birth_date": null,
+        "death_date": "1854-03-14",
+        "age_at_death": "22 yrs., 8 mos., 10 days",
+        "parents": null,
+        "spouse": "Emmor Elliott (Rev.)"
+      },
+      {
+        "name": "Sophia",
+        "birth_date": null,
+        "death_date": "1881-01-30",
+        "age_at_death": "76 yrs., 4 mos., 29 days",
+        "parents": null,
+        "spouse": null
+      },
+      {
+        "name": "T. S.",
+        "birth_date": "1841",
+        "death_date": "1921",
+        "age_at_death": null,
+        "parents": null,
+        "spouse": "Celena W."
+      },
+      {
+        "name": "William K.",
+        "birth_date": "1866",
+        "death_date": "1941",
+        "age_at_death": null,
+        "parents": null,
+        "spouse": "Grace Kay"
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "rows[3].parents": [
+      "Kay"
+    ],
+    "rows[4].parents": [
+      "Palmer"
+    ],
+    "rows[4].age_at_death": [
+      "37 yrs., 8 mos., 8 days.",
+      "37 yrs, 8 mos, 8 days"
+    ],
+    "rows[5].age_at_death": [
+      "7 yrs"
+    ],
+    "rows[6].age_at_death": [
+      "5 yrs"
+    ],
+    "rows[8].age_at_death": [
+      "2- yrs., 7 mos., 5 days.",
+      "2- yrs, 7 mos, 5 days",
+      "2- yrs., 7 mos., 5 days"
+    ],
+    "rows[8].parents": [
+      "Roberts"
+    ],
+    "rows[10].age_at_death": [
+      "20 yrs., 1 mo., 14 days.",
+      "20 yrs, 1 mo, 14 days"
+    ],
+    "rows[12].age_at_death": [
+      "5 mos., 14 days.",
+      "5 mos, 14 days"
+    ],
+    "rows[13].age_at_death": [
+      "22 yrs., 8 mos., 10 days.",
+      "22 yrs, 8 mos, 10 days"
+    ],
+    "rows[13].spouse": [
+      "Rev. Emmor Elliott",
+      "Emmor Elliott"
+    ],
+    "rows[14].age_at_death": [
+      "76 yrs., 4 mos., 29 days.",
+      "76 yrs, 4 mos, 29 days"
+    ]
+  },
+  "anchors": [
+    "Abbie",
+    "Irolibee",
+    "1803-04-18",
+    "1891-03-31",
+    "1833-10-28",
+    "1906-10-17",
+    "William K."
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed crops of doc_15.png. Notice superscript typed 'Mr.' above slash in Grace ('dau. of/Kay'), Irolibee ('dau. of/Palmer'), and Julia A. ('dau. of/Roberts'), and literal 'ae. 2- yrs.' in Julia A."
+}

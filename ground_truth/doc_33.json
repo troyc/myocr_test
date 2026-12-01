@@ -1,0 +1,19 @@
+{
+  "doc_id": "doc_33",
+  "archetype": "field_extraction",
+  "expected": {
+    "page_number": "209",
+    "chart_title": "SKYBOLT SYSTEMS SUBDIVISION ORGANIZATION",
+    "vice_president_general_manager": "C. R. ABLE",
+    "subdivision_director": "J. L. BROMBERG",
+    "deputy_director": "C. S. PERRY",
+    "planning_staff_manager": "V. E. CROSLEY",
+    "operations_manager": "K. R. WILLIAMS",
+    "administration_manager": null
+  },
+  "acceptable_variants": {},
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from upright-rotated zoomed PIL crops. The 'MANAGER ADMINISTRATION' box to the right of the Subdivision Director block contains no person name (null)."
+}

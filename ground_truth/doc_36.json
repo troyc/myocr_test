@@ -1,0 +1,25 @@
+{
+  "doc_id": "doc_36",
+  "archetype": "field_extraction",
+  "expected": {
+    "marriage_date": "1950-09-02",
+    "groom_name": "Norman L. Myers",
+    "groom_age": 23,
+    "groom_occupation": "Service Attendant",
+    "groom_residence": null,
+    "bride_name": "Dorothy M. Gast",
+    "bride_age": 19,
+    "bride_residence": "1212 Tennessee",
+    "officiant_name": "Albert Henry Behle"
+  },
+  "acceptable_variants": {
+    "officiant_name": [
+      "A. H. Behle",
+      "Rev. Albert Henry Behle"
+    ]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed PIL crops of doc_36.jpg: Husband's Residence line in Marriage Certificate is blank (null); Wife's Residence clearly reads '1212 Tennessee'; officiant appears as 'Albert Henry Behle' in the Certificate of Time and Place of Marriage and signs 'A. H. Behle'."
+}

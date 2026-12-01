@@ -1,0 +1,77 @@
+{
+  "doc_id": "doc_13",
+  "image_file": "doc_13.jpg",
+  "difficulty": "hard",
+  "medium": "handwritten",
+  "archetype": "table_household",
+  "prompt": "Transcribe every person in the household at dwelling 310, family 311 (lines 35 through 40, headed by Fred J. Simon) on this 1930 U.S. Census Population Schedule (Sheet 14A). For each row, extract: line_number (integer 35-40), name (Given [Middle] Surname order, resolving surname ditto marks from the preceding row and transcribing the surname and given name strictly as written on the sheet rather than standardizing), relationship (Col. 6), sex (Col. 11: M or F), race (Col. 12: W, etc.), age (Col. 13, integer), marital_status (Col. 14: M, S, etc.), age_at_first_marriage (Col. 15, integer or null if blank), birthplace (Col. 18, state spelled out in full), father_birthplace (Col. 19, state spelled out in full), mother_birthplace (Col. 20, state spelled out in full), and occupation_and_industry (Cols. 25-26 combined, e.g., \"None\" or occupation and industry text). Note that no full calendar dates appear in this table (if extracting any date elsewhere, use YYYY-MM-DD, or YYYY-MM/YYYY if partial); use null for any blank or unwritten field, and \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "line_number": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "relationship": {
+              "type": ["string", "null"]
+            },
+            "sex": {
+              "type": ["string", "null"]
+            },
+            "race": {
+              "type": ["string", "null"]
+            },
+            "age": {
+              "type": ["integer", "null"]
+            },
+            "marital_status": {
+              "type": ["string", "null"]
+            },
+            "age_at_first_marriage": {
+              "type": ["integer", "null"]
+            },
+            "birthplace": {
+              "type": ["string", "null"]
+            },
+            "father_birthplace": {
+              "type": ["string", "null"]
+            },
+            "mother_birthplace": {
+              "type": ["string", "null"]
+            },
+            "occupation_and_industry": {
+              "type": ["string", "null"]
+            }
+          },
+          "required": [
+            "line_number",
+            "name",
+            "relationship",
+            "sex",
+            "race",
+            "age",
+            "marital_status",
+            "age_at_first_marriage",
+            "birthplace",
+            "father_birthplace",
+            "mother_birthplace",
+            "occupation_and_industry"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "1930 U.S. Census Sheet 14A, dwelling 310, family 311 (lines 35-40). Tests cursive reading of 'Simon' and 'Norman' as literally written by the enumerator plus line 38 occupation."
+}

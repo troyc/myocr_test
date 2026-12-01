@@ -1,0 +1,53 @@
+{
+  "doc_id": "doc_35",
+  "image_file": "doc_35.jpg",
+  "difficulty": "medium",
+  "medium": "handwritten",
+  "archetype": "field_extraction",
+  "prompt": "Read this marriage license and certificate record (No. 719) and extract the following nine fields from the marriage certificate: date of marriage, full name of the groom (husband), full name of the bride (wife), husband's place of birth, wife's place of birth, husband's father's name, husband's mother's name, wife's father's name, and wife's mother's name. Format dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial), use null for any blank/unwritten fields, and use \"[illegible]\" only for truly unreadable glyphs.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "marriage_date": {
+        "type": "string"
+      },
+      "groom_name": {
+        "type": "string"
+      },
+      "bride_name": {
+        "type": "string"
+      },
+      "groom_birthplace": {
+        "type": "string"
+      },
+      "bride_birthplace": {
+        "type": "string"
+      },
+      "groom_father": {
+        "type": "string"
+      },
+      "groom_mother": {
+        "type": "string"
+      },
+      "bride_father": {
+        "type": "string"
+      },
+      "bride_mother": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "marriage_date",
+      "groom_name",
+      "bride_name",
+      "groom_birthplace",
+      "bride_birthplace",
+      "groom_father",
+      "groom_mother",
+      "bride_father",
+      "bride_mother"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "1940 county marriage license and certificate with cursive middle certificate and typed bottom certificate."
+}

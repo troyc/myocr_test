@@ -1,0 +1,43 @@
+{
+  "doc_id": "doc_03",
+  "archetype": "needle_search",
+  "expected": {
+    "entries": [
+      {
+        "name": "David L Myer",
+        "occupation": "chauf",
+        "employer": null,
+        "residence_type": "b",
+        "address": "632 S 27th"
+      },
+      {
+        "name": "D L Myers",
+        "occupation": "opr",
+        "employer": "Lou Taxi & Trans Co",
+        "residence_type": "r",
+        "address": "632 S 27th"
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "entries[0].name": ["David L. Myer", "Myer, David L", "Myer David L", "David L Myers"],
+    "entries[0].occupation": ["chauffeur"],
+    "entries[0].residence_type": ["boards"],
+    "entries[0].address": ["632 S. 27th"],
+    "entries[1].name": ["D. L. Myers", "Myers, D L", "Myers D L"],
+    "entries[1].occupation": ["operator"],
+    "entries[1].employer": ["Lou. Taxi & Trans. Co.", "Lou Taxi & Trans. Co."],
+    "entries[1].residence_type": ["resides"],
+    "entries[1].address": ["632 S. 27th"]
+  },
+  "anchors": [
+    "David L Myer",
+    "chauf",
+    "D L Myers",
+    "Lou Taxi & Trans Co",
+    "632 S 27th"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed crops of p. 1440 columns 1-3 and p. 1441. Column 1 under MYER-BRIDGES CO (Myer surname ditto): '\" David L chauf b 632 S 27th'. Column 2 under MYERS: '\" D L opr Lou Taxi & Trans Co r 632 S 27th'."
+}

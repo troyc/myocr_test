@@ -177,10 +177,10 @@
       "medium": "printed",
       "archetype": "table_household",
       "format": "PNG",
-      "width": 1910,
-      "height": 747,
-      "bytes": 359339,
-      "sha256": "31999e0b0f3e8d7b6b3d20b3ae58a8125b4b4dd6e38af577ebe18fb7eec6d47d"
+      "width": 700,
+      "height": 742,
+      "bytes": 336966,
+      "sha256": "45bdb8c7a215ca7bbb253f993db948015154047a1d81de22d8cfd176d72f5cdc"
     },
     {
       "doc_id": "doc_16",
@@ -376,15 +376,15 @@
     },
     {
       "doc_id": "doc_32",
-      "image_file": "doc_32.png",
+      "image_file": "doc_32.jpg",
       "difficulty": "extreme",
       "medium": "handwritten",
       "archetype": "transcription",
-      "format": "PNG",
-      "width": 1910,
-      "height": 806,
-      "bytes": 675678,
-      "sha256": "07179fb0fa40266bb34306ad89a563113ce8265d47b34c22159d826cafa0d3ec"
+      "format": "JPEG",
+      "width": 5024,
+      "height": 4000,
+      "bytes": 4029810,
+      "sha256": "3f91f4160d713ccabe0218e162b8105ab4a0fa6b2e91637aa944281fbcd3532a"
     },
     {
       "doc_id": "doc_33",
@@ -441,22 +441,22 @@
       "medium": "handwritten",
       "archetype": "field_extraction",
       "format": "PNG",
-      "width": 1910,
-      "height": 755,
-      "bytes": 645470,
-      "sha256": "5cb601113cab6fe5e9b86993d00758f98f7c9288c285d5322a21bd1b04812891"
+      "width": 1406,
+      "height": 694,
+      "bytes": 560878,
+      "sha256": "8e518be323e758b86da3c8673d9f24d4d0a7b914d6c12f21dafc54dcc27575e7"
     },
     {
       "doc_id": "doc_38",
-      "image_file": "doc_38.png",
+      "image_file": "doc_38.jpg",
       "difficulty": "extreme",
       "medium": "handwritten",
       "archetype": "transcription",
-      "format": "PNG",
-      "width": 1910,
-      "height": 803,
-      "bytes": 583934,
-      "sha256": "8ca50810b8dd8770ecba08a31854c9d323dcfeca241a0ab0594751cb7219c19d"
+      "format": "JPEG",
+      "width": 5520,
+      "height": 5075,
+      "bytes": 1689556,
+      "sha256": "9eb4862cc19b3743bb99b1422afad9257a6bc8462edf31c36bbfd5f41ea8d7f8"
     },
     {
       "doc_id": "doc_39",
@@ -465,10 +465,10 @@
       "medium": "handwritten",
       "archetype": "field_extraction",
       "format": "PNG",
-      "width": 1910,
-      "height": 755,
-      "bytes": 430186,
-      "sha256": "02e1681b5691e793bdc35ac5aa523599cb0c09014a498495f401425ff9c3bc29"
+      "width": 820,
+      "height": 560,
+      "bytes": 272752,
+      "sha256": "4a2f8635e369d7384becf2c8448826008caf97c660c41f98e3e08da5f68d4713"
     },
     {
       "doc_id": "doc_40",

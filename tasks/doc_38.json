@@ -1,0 +1,50 @@
+{
+  "doc_id": "doc_38",
+  "image_file": "doc_38.jpg",
+  "difficulty": "extreme",
+  "medium": "handwritten",
+  "archetype": "transcription",
+  "prompt": "Transcribe verbatim the body of the top marriage bond on the right-hand page (labeled \"BOOK 2 PAGE 311\", above the horizontal black divider strip), starting at the opening words \"Know all men by these presents\" and ending at \"force & Virtue in law\" (stopping before the signatures, seals, and witness attestation; omit struck-through words). Also extract the key anchor values below, formatting dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial). Use null for any blank/unwritten anchor field and \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "transcription": {
+        "type": "string"
+      },
+      "anchors": {
+        "type": "object",
+        "properties": {
+          "obligor_1": {
+            "type": "string"
+          },
+          "obligor_2": {
+            "type": "string"
+          },
+          "bride_name": {
+            "type": "string"
+          },
+          "bond_date": {
+            "type": "string"
+          },
+          "bond_amount": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "obligor_1",
+          "obligor_2",
+          "bride_name",
+          "bond_date",
+          "bond_amount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "transcription",
+      "anchors"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Early-19th-century cursive marriage bond on Book 2 Page 311 (top entry); includes archaic spellings, clerk shorthand, repeated 'in' across lines 3-4, and a struck-through phrase."
+}

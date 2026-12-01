@@ -1,0 +1,58 @@
+{
+  "doc_id": "doc_17",
+  "image_file": "doc_17.jpg",
+  "difficulty": "hard",
+  "medium": "handwritten",
+  "archetype": "transcription",
+  "prompt": "Transcribe verbatim the right-hand page of this Kentucky pension application, starting from the header 'ORIGINAL' / 'Questions for Applicant' at the top and ending with the final line 'Kentucky.' beneath the notary jurat at the bottom (do not transcribe the left-hand filing jacket). Include all printed form text, typed answers, and handwritten signatures, preserving original spelling and typos in the transcription. Also populate the structured anchors object: format all dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial), use null for any blank or unwritten field, and use \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "transcription": {
+        "type": "string"
+      },
+      "anchors": {
+        "type": "object",
+        "properties": {
+          "applicant_name": {
+            "type": "string"
+          },
+          "maiden_name": {
+            "type": ["string", "null"]
+          },
+          "applicant_birth_date": {
+            "type": ["string", "null"]
+          },
+          "husband_name": {
+            "type": ["string", "null"]
+          },
+          "husband_death_date": {
+            "type": ["string", "null"]
+          },
+          "sworn_date": {
+            "type": ["string", "null"]
+          },
+          "notary_name": {
+            "type": ["string", "null"]
+          }
+        },
+        "required": [
+          "applicant_name",
+          "maiden_name",
+          "applicant_birth_date",
+          "husband_name",
+          "husband_death_date",
+          "sworn_date",
+          "notary_name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "transcription",
+      "anchors"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Right-hand page ('Questions for Applicant') combines printed form text, typewritten responses with original typos (e.g., 1962, Regiement, paroledat, Cyrstalburg, JeffersonConuty), and cursive signatures."
+}

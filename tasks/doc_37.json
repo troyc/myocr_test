@@ -1,0 +1,56 @@
+{
+  "doc_id": "doc_37",
+  "image_file": "doc_37.png",
+  "difficulty": "medium",
+  "medium": "handwritten",
+  "archetype": "field_extraction",
+  "prompt": "Extract the following fields from both sides of this World War I draft registration card: registrant's full name, date of birth (formatted as YYYY-MM-DD), birthplace (town and state), home address (city and state), present trade/occupation/office, employer name, draft exemption claim (item 12), precinct (from the Registrar's Report), and date of registration (formatted as YYYY-MM-DD). Return null for any blank or unwritten field, and use \"[illegible]\" only for truly unreadable text.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "full_name": {
+        "type": "string"
+      },
+      "date_of_birth": {
+        "type": "string"
+      },
+      "birthplace": {
+        "type": "string"
+      },
+      "home_address": {
+        "type": "string"
+      },
+      "occupation": {
+        "type": "string"
+      },
+      "employer": {
+        "type": "string"
+      },
+      "exemption_claim": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "precinct": {
+        "type": "string"
+      },
+      "registration_date": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "full_name",
+      "date_of_birth",
+      "birthplace",
+      "home_address",
+      "occupation",
+      "employer",
+      "exemption_claim",
+      "precinct",
+      "registration_date"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "1917 WWI draft registration card (front and registrar's report) with cursive entries and blank exemption line."
+}

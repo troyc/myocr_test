@@ -1,0 +1,54 @@
+{
+  "doc_id": "doc_12",
+  "image_file": "doc_12.jpg",
+  "difficulty": "extreme",
+  "medium": "handwritten",
+  "archetype": "verification_negative",
+  "prompt": "Determine whether a witness named \"Sylvester Tilton\" appears on the right-hand page of this deed book spread (in either the \"Signed, sealed and delivered in the presence of\" witness block or the court proof paragraph below it). Set target_present to true only if \"Sylvester Tilton\" is actually written on the document, or false if the surname is different (read carefully from the handwriting rather than guessing). In observed_entry, record what is actually written for the Sylvester witness entry and its deed context: observed_name (exact full name of the Sylvester witness as written), county (county named in the court proof), court_proof_date (formatted as YYYY-MM-DD, or YYYY-MM/YYYY if partial), grantor, grantee, and signed_by_mark (boolean indicating whether \"his mark\" appears with his witness signature). Use null for any blank or unwritten field, and \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "target_present": {
+        "type": "boolean"
+      },
+      "observed_entry": {
+        "type": "object",
+        "properties": {
+          "observed_name": {
+            "type": ["string", "null"]
+          },
+          "county": {
+            "type": ["string", "null"]
+          },
+          "court_proof_date": {
+            "type": ["string", "null"]
+          },
+          "grantor": {
+            "type": ["string", "null"]
+          },
+          "grantee": {
+            "type": ["string", "null"]
+          },
+          "signed_by_mark": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "observed_name",
+          "county",
+          "court_proof_date",
+          "grantor",
+          "grantee",
+          "signed_by_mark"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "target_present",
+      "observed_entry"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "18th-century deed book spread testing cursive p vs. l disambiguation (Sylvester Tipton vs. Tilton)."
+}

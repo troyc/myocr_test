@@ -1,0 +1,50 @@
+{
+  "doc_id": "doc_08",
+  "image_file": "doc_08.jpg",
+  "difficulty": "hard",
+  "medium": "handwritten",
+  "archetype": "table_household",
+  "prompt": "Extract every member of the Mary E. Elliott household (Dwelling No. 36, Family No. 41, lines 23–26) from this 1880 U.S. Census schedule (Page 4, Payson in Payson Township, Adams County, Illinois, E.D. 19). Write each person's name in 'Surname Given' order, expanding the surname ditto dash (—) on lines 24–26 to 'Elliott'. Derive marital_status from the affirmative '/' mark in columns 9–11 ('Single', 'Married', 'Widowed', or 'Divorced'). Use integers for line_number and age, a boolean (true if col. 21 is marked '/', false if blank) for attended_school, null for any blank/unwritten cells (such as relationship when left blank on the head's line), '[illegible]' for truly unreadable glyphs, and YYYY-MM-DD (or YYYY-MM/YYYY if partial) for any dates.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "line_number": {"type": "integer"},
+            "name": {"type": "string"},
+            "color": {"type": "string"},
+            "sex": {"type": "string"},
+            "age": {"type": "integer"},
+            "relationship": {"type": ["string", "null"]},
+            "marital_status": {"type": "string"},
+            "occupation": {"type": "string"},
+            "attended_school": {"type": "boolean"},
+            "birthplace": {"type": "string"},
+            "father_birthplace": {"type": "string"},
+            "mother_birthplace": {"type": "string"}
+          },
+          "required": [
+            "line_number",
+            "name",
+            "color",
+            "sex",
+            "age",
+            "relationship",
+            "marital_status",
+            "occupation",
+            "attended_school",
+            "birthplace",
+            "father_birthplace",
+            "mother_birthplace"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["rows"],
+    "additionalProperties": false
+  }
+}

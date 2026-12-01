@@ -1,0 +1,24 @@
+{
+  "doc_id": "doc_24",
+  "archetype": "needle_search",
+  "expected": {
+    "entries": [
+      {
+        "name": "Miss Vertrees Lovell",
+        "residence": "Knoxville",
+        "street": "Preston street",
+        "day_of_week": "Tuesday",
+        "notice_text": "Friends will be glad to learn that Miss Vertrees Lovell, of Knoxville, is recovering from injuries received in an automobile accident which occurred on Preston street, Tuesday. The injuries are very painful but are not considered serious."
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "entries[0].name": [
+      "Vertrees Lovell"
+    ]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified directly from doc_24.jpg. Middle column brief unwraps hyphenated 'oc-\\ncurred' to 'occurred'."
+}

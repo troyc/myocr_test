@@ -1,0 +1,220 @@
+{
+  "doc_id": "doc_19",
+  "archetype": "needle_search",
+  "expected": {
+    "entries": [
+      {
+        "name": "Gast Alf P",
+        "spouse_or_status": "Hallie L",
+        "occupation": "mach L&N",
+        "residence_type": "r",
+        "address": "672 N Barbee way"
+      },
+      {
+        "name": "Gast Angela A",
+        "spouse_or_status": null,
+        "occupation": "serv asst Tel Co",
+        "residence_type": "r",
+        "address": "2601 Pindell av"
+      },
+      {
+        "name": "Gast Chas",
+        "spouse_or_status": "Eliz",
+        "occupation": "driver Walter A F Puls",
+        "residence_type": "h",
+        "address": "2724 Lindsay av"
+      },
+      {
+        "name": "Gast Chas J",
+        "spouse_or_status": "Eliz",
+        "occupation": "mach",
+        "residence_type": "h",
+        "address": "1108 Manning rd"
+      },
+      {
+        "name": "Gast Clara M",
+        "spouse_or_status": null,
+        "occupation": "insp",
+        "residence_type": "r",
+        "address": "1031 E StCatherine"
+      },
+      {
+        "name": "Gast Edw jr",
+        "spouse_or_status": "Georgia",
+        "occupation": "yd formn Lou Bd of Trade",
+        "residence_type": "r",
+        "address": "2647 Cleveland av"
+      },
+      {
+        "name": "Gast Edw J",
+        "spouse_or_status": "Emma",
+        "occupation": "buffer Pilcher Mfg",
+        "residence_type": "h",
+        "address": "2722 Lindsay av"
+      },
+      {
+        "name": "Gast Edw M",
+        "spouse_or_status": null,
+        "occupation": "hlpr L&N",
+        "residence_type": "r",
+        "address": "1252 Willow av"
+      },
+      {
+        "name": "Gast Eliz",
+        "spouse_or_status": null,
+        "occupation": null,
+        "residence_type": "r",
+        "address": "1412 Willow av apt 57"
+      },
+      {
+        "name": "Gast Frank N",
+        "spouse_or_status": "Josephine A",
+        "occupation": "hlpr",
+        "residence_type": "h",
+        "address": "2601 Pindell av"
+      },
+      {
+        "name": "Gast Geo E",
+        "spouse_or_status": "Doris",
+        "occupation": "cabtmkr Saunders Reproduction Furn Co",
+        "residence_type": "h",
+        "address": "1579 Kentucky av (CT)"
+      },
+      {
+        "name": "Gast Georgia B Mrs",
+        "spouse_or_status": null,
+        "occupation": "insp Pilcher Mfg",
+        "residence_type": "r",
+        "address": "2647 Cleveland blvd"
+      },
+      {
+        "name": "Gast Harold J",
+        "spouse_or_status": "Amelia",
+        "occupation": "driver",
+        "residence_type": "h",
+        "address": "1611 Indiana av (CT)"
+      },
+      {
+        "name": "Gast Jos",
+        "spouse_or_status": "Anna",
+        "occupation": "wldr L&N",
+        "residence_type": "h",
+        "address": "1252 Willow av"
+      },
+      {
+        "name": "Gast Jos H",
+        "spouse_or_status": null,
+        "occupation": "emp Sou Gravure Serv",
+        "residence_type": "r",
+        "address": "1212 Tennessee av"
+      },
+      {
+        "name": "Gast Lawrence M",
+        "spouse_or_status": null,
+        "occupation": "trustee Western & Sou Life Ins",
+        "residence_type": "r",
+        "address": "650 Merwin av"
+      },
+      {
+        "name": "Gast Louise L",
+        "spouse_or_status": "wid Edwin J",
+        "occupation": null,
+        "residence_type": "r",
+        "address": "4418 W Market"
+      },
+      {
+        "name": "Gast Lula M",
+        "spouse_or_status": null,
+        "occupation": null,
+        "residence_type": "h",
+        "address": "1412 Willow av apt 57"
+      },
+      {
+        "name": "Gast Margt A",
+        "spouse_or_status": "wid Wm N",
+        "occupation": null,
+        "residence_type": "h",
+        "address": "1031 E StCatherine"
+      },
+      {
+        "name": "Gast Marguerite K",
+        "spouse_or_status": null,
+        "occupation": "clk Kroger's",
+        "residence_type": "r",
+        "address": "650 Merwin av"
+      },
+      {
+        "name": "Gast Michl L",
+        "spouse_or_status": "Marjorie D",
+        "occupation": "pro ball player",
+        "residence_type": "h",
+        "address": "650 Merwin av"
+      },
+      {
+        "name": "Gast Mildred",
+        "spouse_or_status": null,
+        "occupation": "ofc sec",
+        "residence_type": "r",
+        "address": "1252 Willow av"
+      },
+      {
+        "name": "Gast Minnie M",
+        "spouse_or_status": null,
+        "occupation": null,
+        "residence_type": "r",
+        "address": "1609 Grove"
+      },
+      {
+        "name": "Gast Robt",
+        "spouse_or_status": "Joyce",
+        "occupation": "USMC",
+        "residence_type": "r",
+        "address": "1701 W StCatherine"
+      },
+      {
+        "name": "Gast Wm E",
+        "spouse_or_status": "Agnes",
+        "occupation": "ship clk Strassel Co",
+        "residence_type": "r",
+        "address": "1609 Grove"
+      },
+      {
+        "name": "Gast Wm M",
+        "spouse_or_status": "Elsie V",
+        "occupation": "pntr Ben H Paslick Son",
+        "residence_type": "h",
+        "address": "1610 Indiana av (CT)"
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "entries[4].address": [
+      "1031 E St Catherine",
+      "1031 E St. Catherine"
+    ],
+    "entries[5].name": [
+      "Gast Edw jr."
+    ],
+    "entries[11].name": [
+      "Gast Georgia B"
+    ],
+    "entries[18].address": [
+      "1031 E St Catherine",
+      "1031 E St. Catherine"
+    ],
+    "entries[23].address": [
+      "1701 W St Catherine",
+      "1701 W St. Catherine"
+    ]
+  },
+  "anchors": [
+    "Gast Alf P",
+    "Gast Clara M",
+    "Gast Jos H",
+    "Gast Margt A",
+    "Gast Robt"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed crops of column 1 of the right-hand page (including right-edge verification crops). All 26 Gast entries are cleanly legible."
+}

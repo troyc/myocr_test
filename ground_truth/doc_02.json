@@ -1,0 +1,39 @@
+{
+  "doc_id": "doc_02",
+  "archetype": "field_extraction",
+  "expected": {
+    "groom_name": "David L. Myers",
+    "groom_birth_date": "1903-01-10",
+    "groom_occupation": "Chauffeur",
+    "groom_father_name": "Josh Myers",
+    "bride_name": "Mary E. Bishop",
+    "bride_birth_date": "1907-04-19",
+    "bride_father_name": "George Bishop",
+    "bride_consent_note": "Mother Present Consent given",
+    "marriage_date": "1924-01-15"
+  },
+  "acceptable_variants": {
+    "groom_name": ["David L Myers"],
+    "bride_name": ["Mary E Bishop"],
+    "bride_consent_note": [
+      "Mother Present Consent Given",
+      "Mother Present, Consent given",
+      "Mother Present, Consent Given",
+      "Mother Present. Consent given."
+    ]
+  },
+  "anchors": [
+    "David L. Myers",
+    "1903-01-10",
+    "Chauffeur",
+    "Josh Myers",
+    "Mary E. Bishop",
+    "1907-04-19",
+    "George Bishop",
+    "Mother Present Consent given",
+    "1924-01-15"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed crops of left page (p. 418, #11973). Key handwriting traps: bride's written birth date reads 'April 19 1907' (1907, not 1909), and the consent note below her affidavit reads 'Mother Present Consent given' (Present, not Personal)."
+}

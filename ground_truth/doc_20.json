@@ -1,0 +1,94 @@
+{
+  "doc_id": "doc_20",
+  "archetype": "table_household",
+  "expected": {
+    "rows": [
+      {
+        "line_number": 1,
+        "name": "Crosley, David V.",
+        "relationship": "Head",
+        "race": "W",
+        "sex": "M",
+        "age": 56,
+        "marital_status": "Mar.",
+        "birthplace": "Kansas",
+        "activity_last_week": "Wk",
+        "hours_worked": 40,
+        "occupation": "Insurance salesman",
+        "industry": "automobile club",
+        "class_of_worker": "P"
+      },
+      {
+        "line_number": 2,
+        "name": "Crosley, Bertha Jean",
+        "relationship": "Wife",
+        "race": "W",
+        "sex": "F",
+        "age": 57,
+        "marital_status": "Mar.",
+        "birthplace": "Kansas",
+        "activity_last_week": "Wk",
+        "hours_worked": 40,
+        "occupation": "office clerk",
+        "industry": "County bureau of public assistance",
+        "class_of_worker": "G"
+      },
+      {
+        "line_number": 3,
+        "name": "Crosley, Charles D.",
+        "relationship": "Son",
+        "race": "W",
+        "sex": "M",
+        "age": 20,
+        "marital_status": "Nev.",
+        "birthplace": "Illinois",
+        "activity_last_week": "Ot",
+        "hours_worked": null,
+        "occupation": "Attendant in auto service station",
+        "industry": "auto service station",
+        "class_of_worker": "P"
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "rows[0].name": [
+      "Crosley, David V",
+      "David V. Crosley"
+    ],
+    "rows[0].marital_status": [
+      "Mar",
+      "Married"
+    ],
+    "rows[1].name": [
+      "Bertha Jean Crosley"
+    ],
+    "rows[1].marital_status": [
+      "Mar",
+      "Married"
+    ],
+    "rows[1].class_of_worker": [
+      "G."
+    ],
+    "rows[2].name": [
+      "Crosley, Charles D",
+      "Charles D. Crosley"
+    ],
+    "rows[2].marital_status": [
+      "Nev",
+      "Never married"
+    ],
+    "rows[2].activity_last_week": [
+      "Other"
+    ]
+  },
+  "anchors": [
+    "Crosley, David V.",
+    "Crosley, Bertha Jean",
+    "Crosley, Charles D.",
+    "Insurance salesman",
+    "County bureau of public assistance"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from full image and zoomed header/row crops. Line 1 marital status 'Mar.' has an overlapping coder mark '6' in column 12. Line 3 column 15 is 'Ot' (Other), column 16 'No', column 17 'Yes', column 19 blank (null)."
+}

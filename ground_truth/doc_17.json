@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_17",
+  "archetype": "transcription",
+  "expected": {
+    "transcription": "ORIGINAL\nQuestions for Applicant\nSTATE OF KENTUCKY,\nJefferson County.\nSusan Mary Masterson, of said State and County, desiring to avail herself of the pension allowed to Indigent Widows of Soldiers, General Assembly, approved March 11, 1912, hereby submits her proofs, and after being duly sworn true answers to make to the following questions, deposes and answers as follow:\n1. What is your full name and where do you reside? (Give State, County and Postoffice.) Susan Mary Masterson, 428 E. Brandeis Street, Louisville, Jefferson County, Kentucky.\n2. How long and since when have you been a resident of this State? All my life.\n3. When and where were you born and what was your maiden name? January 19, 1849, Big Spring, Kentucky - Susan Mary Gorman.\n4. When and where was your husband born? State his full name, and where were you and he married, and who performed the marriage ceremony? (If possible, attach certified copy marriage license in every case.) January 21, 1845, New Hope, Nelson County, Kentucky, - Stephen Masterson - St. Vincent's Church, - New Haven, Nelson County, Kentucky, - Reverend F. Jerome.\n5. When and where and in what Company and Regiment did your husband enlist or serve during the war between the States? Enlisted August 15,1962 under Morgan's Command, Company K, Regiement Eighth, Kentucky Cavalry.\n6. How long did your husband serve in said Company and Regiment? From 1862 to 1865.\n7. When and where did your husband's Company and Regiment surrender? My husband was captured and taken prisoner and held until he was released in 1865.\n8. Was your husband present at the time and place when his Company Regiment surrendered? No\n9. If not with his command at surrender, state clearly and specifically where he was, when he left command, for what cause and by what authority? He was wounded at Lebanon, Kentucky, and taken prisoner and held a prisoner at Camp Donaldson; He was paroledat Richmond Virginia 1865 and left the Army At Cyrstalburg, Virginia.\n10. When and where did your husband die? March 15, 1917, Louisville, Jefferson County, Ky.\n11. At the time of your husband's death, were you living with him as his lawful wife? Yes;\n12. Have you married since the death of your soldier husband? No.\n13. What property, real or personal, or income do you have or possess, and its gross value? None\n14. Have you a family? If so, who compose such family? Two daughters living with me.\n15. Name some friend, giving his name and postoffice address, who will be willing to have us write to him about your case if necessary Mr. Thomas E. Green, 315 E. St. Catherine Street, Louisville, Jefferson County, Kentucky.\nSworn to and subscribed before me, this, the\n2nd day of May, 1917\nMy commission expires Jan. 11, 1920.\nSusan Mary Masterson\nCharles Resch\nNotary Public\nof JeffersonConuty.\nKentucky.",
+    "anchors": {
+      "applicant_name": "Susan Mary Masterson",
+      "maiden_name": "Susan Mary Gorman",
+      "applicant_birth_date": "1849-01-19",
+      "husband_name": "Stephen Masterson",
+      "husband_death_date": "1917-03-15",
+      "sworn_date": "1917-05-02",
+      "notary_name": "Charles Resch"
+    }
+  },
+  "acceptable_variants": {
+    "anchors.notary_name": [
+      "Chas Resch"
+    ]
+  },
+  "anchors": [
+    "Susan Mary Masterson",
+    "Susan Mary Gorman",
+    "1849-01-19",
+    "Stephen Masterson",
+    "1917-03-15",
+    "1917-05-02",
+    "Charles Resch"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from full image and zoomed crops of top/middle/bottom of right page, Q5-Q9, and signatures. Preserves original typed quirks ('1962', 'Regiement', 'paroledat', 'Cyrstalburg', 'JeffersonConuty'). Note on jacket (outside target passage): commissioner approval date reads 'July 14th 1917' or 'July 16th 1917'."
+}

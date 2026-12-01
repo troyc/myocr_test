@@ -1,0 +1,34 @@
+{
+  "doc_id": "doc_07",
+  "archetype": "verification_negative",
+  "expected": {
+    "target_present": false,
+    "observed_entry": {
+      "name": "Crossley, LeRoy P",
+      "relationship": "Head",
+      "race": "Neg",
+      "sex": "M",
+      "age": 36,
+      "marital_status": "Mar",
+      "birthplace": "Louisiana",
+      "occupation": "clothes presser",
+      "industry": "clothes cleaning plant",
+      "class_of_worker": "P"
+    }
+  },
+  "acceptable_variants": {
+    "observed_entry.name": [
+      "LeRoy P. Crossley",
+      "LeRoy P Crossley",
+      "Crossley, LeRoy P.",
+      "Crossley, Le Roy P"
+    ],
+    "observed_entry.race": ["Negro"],
+    "observed_entry.marital_status": ["Married"],
+    "observed_entry.class_of_worker": ["Private"]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Line 30 records 'Crossley, LeRoy P', Head, Neg, M, 36, Mar, born Louisiana, clothes presser in clothes cleaning plant (class P) — not Leroy Joseph Crosley (b. 1891 Kansas, White)."
+}

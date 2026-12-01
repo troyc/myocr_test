@@ -1,0 +1,55 @@
+{
+  "doc_id": "doc_34",
+  "image_file": "doc_34.jpg",
+  "difficulty": "easy",
+  "medium": "printed",
+  "archetype": "needle_search",
+  "prompt": "This image combines three printed college yearbook pages (pages 53, 140, and 197). Find every entry across these three pages for the student with surname \"Gast\" (including nickname appearances such as \"Tony Gast\"), ordered by page number. For each matching entry, extract the printed page number, the exact printed name, the major or degree if listed, the hometown if listed, and the verbatim caption text printed for that entry. Format any dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial), use null for any blank/unwritten or unlisted fields, and use \"[illegible]\" only for truly unreadable glyphs.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "major_or_degree": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "hometown": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "caption_text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "page",
+            "name",
+            "major_or_degree",
+            "hometown",
+            "caption_text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "entries"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Three-page composite college yearbook spread requiring surname needle search across pages 53, 140, and 197."
+}

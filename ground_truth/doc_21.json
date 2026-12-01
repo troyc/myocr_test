@@ -1,0 +1,139 @@
+{
+  "doc_id": "doc_21",
+  "archetype": "table_household",
+  "expected": {
+    "rows": [
+      {
+        "item": "a Salt box and pair of Scales",
+        "pounds": 0,
+        "shillings": 1,
+        "pence": 3
+      },
+      {
+        "item": "2 potts an Oven and Skillet",
+        "pounds": 1,
+        "shillings": 15,
+        "pence": 0
+      },
+      {
+        "item": "a looking Glass and Tea Ware",
+        "pounds": 0,
+        "shillings": 12,
+        "pence": 0
+      },
+      {
+        "item": "Pewter and knives and forks",
+        "pounds": 0,
+        "shillings": 15,
+        "pence": 0
+      },
+      {
+        "item": "Wooden Ware",
+        "pounds": 1,
+        "shillings": 0,
+        "pence": 0
+      },
+      {
+        "item": "a big Wheel and Cards",
+        "pounds": 0,
+        "shillings": 8,
+        "pence": 0
+      },
+      {
+        "item": "Baskits & Riddle 8/. a Trunk of Books. 22/.",
+        "pounds": 1,
+        "shillings": 10,
+        "pence": 0
+      },
+      {
+        "item": "a Chest and Baskit 8/.",
+        "pounds": 0,
+        "shillings": 8,
+        "pence": 0
+      },
+      {
+        "item": "a Table and Cote",
+        "pounds": 0,
+        "shillings": 18,
+        "pence": 0
+      },
+      {
+        "item": "a half a dozen Chairs and Lamp",
+        "pounds": 0,
+        "shillings": 12,
+        "pence": 0
+      },
+      {
+        "item": "a Bed and furniture £4..10. Do. £1..15.",
+        "pounds": 6,
+        "shillings": 5,
+        "pence": 0
+      },
+      {
+        "item": "a Gun 12/. a Sade bridle 5/. a pott rack 5/.",
+        "pounds": 1,
+        "shillings": 2,
+        "pence": 0
+      },
+      {
+        "item": "2 ploughs & 2 broad Hoes £1..5. 3 Sheep £1..7..6.",
+        "pounds": 2,
+        "shillings": 12,
+        "pence": 6
+      },
+      {
+        "item": "a Note on Patrick Ryle",
+        "pounds": 4,
+        "shillings": 4,
+        "pence": 7
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "rows[1].item": [
+      "2 pots an Oven and Skillet"
+    ],
+    "rows[2].item": [
+      "a looking Glaſs and Tea Ware"
+    ],
+    "rows[5].item": [
+      "a big Wheel and fards"
+    ],
+    "rows[6].item": [
+      "Baskits & Riddle 8/ a Trunk of Books 22/",
+      "Baskets & Riddle 8/. a Trunk of Books. 22/.",
+      "Baskets & Riddle 8/ a Trunk of Books 22/"
+    ],
+    "rows[7].item": [
+      "a Chest and Baskit 8/",
+      "a Chest and Basket 8/.",
+      "a Chest and Basket 8/"
+    ],
+    "rows[8].item": [
+      "No. 2. a Table and Cote",
+      "a Table and Coat",
+      "a Table and lote"
+    ],
+    "rows[9].item": [
+      "half a dozen Chairs and Lamp"
+    ],
+    "rows[10].item": [
+      "a Bed and furniture £4..10 Do £1..15",
+      "a Bed and furniture £4.10. Do. £1.15."
+    ],
+    "rows[11].item": [
+      "a Gun 12/. a Sade Bridle 5/. a pott rack 5/.",
+      "a Gun 12/ a Sade bridle 5/ a pott rack 5/",
+      "a Gun 12/. a Saddle bridle 5/. a pott rack 5/.",
+      "a Gun 12/ a Saddle bridle 5/ a pott rack 5/"
+    ],
+    "rows[12].item": [
+      "2 ploughs & 2 broad Hoes £1..5 3 Sheep £1..7..6",
+      "2 ploughs & 2 broad Hoes £1.5. 3 Sheep £1.7.6."
+    ]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed PIL crops of page 331. Paleographic nuances: 'Cards' has a descender resembling 'fards'; 'No. 2.' appears in the left margin beside 'a Table and Cote'; 'Sade' is written for saddle and 'bridle' begins with a capital B/b ligature."
+}

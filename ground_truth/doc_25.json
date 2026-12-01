@@ -1,0 +1,138 @@
+{
+  "doc_id": "doc_25",
+  "archetype": "table_household",
+  "expected": {
+    "rows": [
+      {
+        "folio_1": 34,
+        "folio_2": 10,
+        "name": "Sylvester Tilton",
+        "payment_note": "pd him",
+        "pounds": 6,
+        "shillings": 3,
+        "pence": 0
+      },
+      {
+        "folio_1": 34,
+        "folio_2": 16,
+        "name": "Abraham Brown",
+        "payment_note": "pd him",
+        "pounds": 3,
+        "shillings": 0,
+        "pence": 0
+      },
+      {
+        "folio_1": 34,
+        "folio_2": 19,
+        "name": "John Lipintard",
+        "payment_note": "pd Tho Clark",
+        "pounds": 0,
+        "shillings": 2,
+        "pence": 0
+      },
+      {
+        "folio_1": 34,
+        "folio_2": 20,
+        "name": "Nathaniel Bennett",
+        "payment_note": "pd him",
+        "pounds": 3,
+        "shillings": 3,
+        "pence": 7
+      },
+      {
+        "folio_1": 34,
+        "folio_2": 23,
+        "name": "Thomas Clark",
+        "payment_note": "pd him",
+        "pounds": 6,
+        "shillings": 14,
+        "pence": 6
+      },
+      {
+        "folio_1": 34,
+        "folio_2": 24,
+        "name": "Giddion Crawford",
+        "payment_note": "pd him",
+        "pounds": 8,
+        "shillings": 16,
+        "pence": 0
+      },
+      {
+        "folio_1": 34,
+        "folio_2": 25,
+        "name": "Joshua Brown",
+        "payment_note": "pd him",
+        "pounds": 4,
+        "shillings": 17,
+        "pence": 6
+      },
+      {
+        "folio_1": 34,
+        "folio_2": 33,
+        "name": "Abel Crossly",
+        "payment_note": "pd him",
+        "pounds": 4,
+        "shillings": 7,
+        "pence": 3
+      },
+      {
+        "folio_1": 34,
+        "folio_2": 33,
+        "name": "Thomas Letts",
+        "payment_note": "pd him",
+        "pounds": 3,
+        "shillings": 9,
+        "pence": 4
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "rows[2].name": [
+      "John L:pintard",
+      "John L: pintard",
+      "John L. Pintard",
+      "John Lipentard"
+    ],
+    "rows[2].payment_note": [
+      "pd Tho. Clark",
+      "pd Tho Clerk",
+      "pd Thomas Clark",
+      "pd. Tho Clark"
+    ],
+    "rows[5].name": [
+      "Gideon Crawford"
+    ],
+    "rows[7].name": [
+      "Abel Crosly",
+      "Abel Croſsly"
+    ],
+    "rows[0].payment_note": [
+      "pd. him"
+    ],
+    "rows[1].payment_note": [
+      "pd. him"
+    ],
+    "rows[3].payment_note": [
+      "pd. him"
+    ],
+    "rows[4].payment_note": [
+      "pd. him"
+    ],
+    "rows[5].payment_note": [
+      "pd. him"
+    ],
+    "rows[6].payment_note": [
+      "pd. him"
+    ],
+    "rows[7].payment_note": [
+      "pd. him"
+    ],
+    "rows[8].payment_note": [
+      "pd. him"
+    ]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed PIL crops of page 12 ('30th / Sundries Dr. to Cash'). Row 3 has '~ 2 -' (0 pounds, 2 shillings, 0 pence), confirmed both visually by column alignment and arithmetically because the 9 rows sum to exactly £40 13s 2d (matching the clerk's subtotal 40 13 2). Row 8 clearly reads 'Abel Crossly pd him' (not 'Jr')."
+}

@@ -1,0 +1,31 @@
+{
+  "doc_id": "doc_09",
+  "archetype": "transcription",
+  "expected": {
+    "transcription": "This Indenture Made tenth Day of December in the Year of Our Lord One Thousand Seven Hundred and ninety four Between Elizabeth Campbell. widow & Relict of John Campbell Deceased, John Campbell and Elizabeth Campbell. his Wife, Runy Campbell. and Sarah Campbell his wife, Robert Parker. and Sarah Parker. his wife, formerly. Sarah Campbell. and Johanna Crosley formerly Johanna Campbell. Heirs at Law. of John Campbell. Deceased of the one part, and Daniel Taylor. of the Other part. Whereas, the Said John Campbell. Deceasd. Did in his life time Sell to the Said Daniel Taylor. a Certain Tract Piece or parcel of Land Situate lying and being in the County of Hampshire adjoining Lord Fairfax's Mill Lott at the South end. and bounded. as follows to witt Beginning at two black Oaks. One the South Side of the Mountain Corner to a Survey of John Campbells. thence with his line North twenty four Degrees. East ninety two Poles. to three, Red Oaks. Corner to the mill lott thence. with a line. of Said Lott North. Eighty Degrees. west One Hundred and Seventy three Poles to two Chesnut. Oaks. On a ledge of Rocks, on a point of the mountain, thence South Eighty two Degrees. west Eighty five poles. to a White Oak and black Gum On the top of the Mountain thence South thirty Seven Degrees. west two Hundred & forty Poles. to a twin Maple and Chesnut Oak. On the top, of Said Mountain thence South twenty Degrees. East One Hundred and twenty eight Poles. to a pine On the Side of the mountain by Some Rocks. thence East, fifty poles to a Chesnut Oak. and black Gum On a point, thence North fifty two degrees East three Hundred and forty. Poles to the Beginning Containing four Hundred and thirty nine acres. Which Said Tract of Land. was. Granted to the Said John Campbell Deceased, by Patent, bearing Date, the Seventh Day of July in the year of Our Lord Seventeen Hundred and eighty nine and. which the Heirs of the Said John Campbell. Decd. are now willing to Convey to the Said Daniel Taylor. by a Good and Sufficient Deed of Conveyance",
+    "anchors": {
+      "indenture_date": "1794-12-10",
+      "grantor_widow": "Elizabeth Campbell",
+      "deceased_ancestor": "John Campbell",
+      "heirs_crosley": "Johanna Crosley",
+      "grantee": "Daniel Taylor",
+      "county": "Hampshire",
+      "acreage": "four Hundred and thirty nine acres",
+      "patent_date": "1789-07-07"
+    }
+  },
+  "acceptable_variants": {
+    "anchors.acreage": ["439 acres", "four hundred and thirty-nine acres"]
+  },
+  "anchors": [
+    "Elizabeth Campbell",
+    "John Campbell",
+    "Johanna Crosley",
+    "Daniel Taylor",
+    "Hampshire",
+    "four Hundred and thirty nine acres"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed crops of pp. 590-591. Notable scribal forms: 'Deceasd.' (p. 590 line 9), 'Lord Fairfax's' with superscript s, 'to witt', 'One the South Side', 'Chesnut' (without middle 't'), interlined 'on a point' inserted via caret on p. 591 line 1, 'South' at end of p. 591 line 1 with superscript 'u', and 'Decd.' (written Dc with superscript d) on p. 591 line 12."
+}

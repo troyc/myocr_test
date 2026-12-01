@@ -157,12 +157,14 @@ def validate_dataset(root_dir: Path, require_tasks: bool = False) -> ValidationR
                     f"Task {tf.name} archetype '{task.archetype}' != manifest '{entry.archetype}'"
                 )
 
+    gts_by_id: dict[str, GroundTruthSpec] = {}
     for gf in gt_files:
         try:
             gt = GroundTruthSpec.model_validate_json(gf.read_text(encoding="utf-8"))
         except (OSError, ValidationError) as exc:
             report.errors.append(f"Invalid ground truth file {gf.name}: {exc}")
             continue
+        gts_by_id[gt.doc_id] = gt
         entry = entries_by_id.get(gt.doc_id)
         if entry is None:
             report.errors.append(f"Ground truth {gf.name} references unknown doc_id '{gt.doc_id}'")
@@ -170,6 +172,31 @@ def validate_dataset(root_dir: Path, require_tasks: bool = False) -> ValidationR
             report.errors.append(
                 f"Ground truth {gf.name} archetype '{gt.archetype}' != manifest '{entry.archetype}'"
             )
+
+    # Anti-leakage check against mapping.local.json (when present) and raw cache terms
+    leak_terms = ["family-tree", ".txt"]
+    mapping_path = root_dir / "mapping.local.json"
+    if mapping_path.exists():
+        try:
+            mappings = json.loads(mapping_path.read_text(encoding="utf-8")).get("mappings", [])
+            for m in mappings:
+                if m.get("source_id"):
+                    leak_terms.append(str(m["source_id"]))
+                if m.get("original_cache_path"):
+                    leak_terms.append(Path(str(m["original_cache_path"])).name)
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    for doc_id, task in tasks_by_id.items():
+        raw_task = (tasks_dir / f"{doc_id}.json").read_text(encoding="utf-8")
+        raw_lower = raw_task.lower()
+        for term in leak_terms:
+            if term.lower() in raw_lower:
+                report.errors.append(f"Task {doc_id}.json leaks forbidden reference '{term}'")
+        gt = gts_by_id.get(doc_id)
+        if gt is not None:
+            _validate_archetype_contract(task, gt, report.errors)
+            _validate_schema_value(gt.expected, task.json_schema, f"{doc_id}.expected", report.errors)
 
     if require_tasks:
         missing_tasks = sorted(set(entries_by_id) - set(tasks_by_id))
@@ -188,3 +215,75 @@ def validate_dataset(root_dir: Path, require_tasks: bool = False) -> ValidationR
     report.by_medium = dict(sorted(med_counts.items()))
     report.by_archetype = dict(sorted(arch_counts.items()))
     return report
+
+
+def _validate_archetype_contract(task: TaskSpec, gt: GroundTruthSpec, errors: list[str]) -> None:
+    props = task.json_schema.get("properties", {})
+    req = set(task.json_schema.get("required", []))
+    arch = task.archetype
+
+    if arch == "table_household":
+        if "rows" not in props or "rows" not in req:
+            errors.append(f"{task.doc_id}: table_household schema must require 'rows'")
+        else:
+            item_props = props["rows"].get("items", {}).get("properties", {})
+            if "name" not in item_props and "item" not in item_props:
+                errors.append(f"{task.doc_id}: table_household row must include 'name' or 'item'")
+        if not gt.expected.get("rows"):
+            errors.append(f"{task.doc_id}: table_household ground truth 'rows' must be non-empty")
+    elif arch == "needle_search":
+        if "entries" not in props or "entries" not in req:
+            errors.append(f"{task.doc_id}: needle_search schema must require 'entries'")
+        else:
+            item_props = props["entries"].get("items", {}).get("properties", {})
+            if "name" not in item_props:
+                errors.append(f"{task.doc_id}: needle_search entry must include 'name'")
+        if not gt.expected.get("entries"):
+            errors.append(f"{task.doc_id}: needle_search ground truth 'entries' must be non-empty")
+    elif arch == "transcription":
+        if {"transcription", "anchors"} - req:
+            errors.append(f"{task.doc_id}: transcription schema must require 'transcription' and 'anchors'")
+        if not gt.anchors:
+            errors.append(f"{task.doc_id}: transcription ground truth 'anchors' list must be non-empty")
+    elif arch == "verification_negative":
+        if {"target_present", "observed_entry"} - req:
+            errors.append(
+                f"{task.doc_id}: verification_negative schema must require 'target_present' and 'observed_entry'"
+            )
+
+
+def _validate_schema_value(val: object, schema: dict, path: str, errors: list[str]) -> None:
+    t = schema.get("type")
+    allowed = t if isinstance(t, list) else ([t] if t is not None else [])
+    if val is None:
+        if "null" not in allowed:
+            errors.append(f"{path}: None not allowed by schema type {allowed}")
+        return
+    if "boolean" in allowed and isinstance(val, bool):
+        return
+    if "integer" in allowed and isinstance(val, int) and not isinstance(val, bool):
+        return
+    if "number" in allowed and isinstance(val, (int, float)) and not isinstance(val, bool):
+        return
+    if "string" in allowed and isinstance(val, str):
+        return
+    if "array" in allowed and isinstance(val, list):
+        item_schema = schema.get("items", {})
+        for idx, item in enumerate(val):
+            _validate_schema_value(item, item_schema, f"{path}[{idx}]", errors)
+        return
+    if "object" in allowed and isinstance(val, dict):
+        props = schema.get("properties", {})
+        req = set(schema.get("required", []))
+        missing = sorted(req - set(val.keys()))
+        if missing:
+            errors.append(f"{path}: missing required keys {missing}")
+        if schema.get("additionalProperties") is False:
+            extra = sorted(set(val.keys()) - set(props.keys()))
+            if extra:
+                errors.append(f"{path}: unexpected extra keys {extra}")
+        for k, v in val.items():
+            if k in props:
+                _validate_schema_value(v, props[k], f"{path}.{k}", errors)
+        return
+    errors.append(f"{path}: value {val!r} ({type(val).__name__}) does not match {allowed}")

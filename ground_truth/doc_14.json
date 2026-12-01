@@ -1,0 +1,39 @@
+{
+  "doc_id": "doc_14",
+  "archetype": "field_extraction",
+  "expected": {
+    "deceased_name": "David Vere Crosley",
+    "age": 58,
+    "address": "2810 Daisy Ave.",
+    "native_of": "Cairo, Kan.",
+    "year_moved_to_long_beach": 1949,
+    "widow_name": "Bertha Jean",
+    "service_chapel": "Patterson & Snively Chapel",
+    "interment_cemetery": "Green Hills Memorial Park"
+  },
+  "acceptable_variants": {
+    "address": [
+      "2810 Daisy Ave",
+      "2810 Daisy Avenue"
+    ],
+    "native_of": [
+      "Cairo, Kan",
+      "Cairo, Kansas",
+      "Cairo, KS"
+    ],
+    "widow_name": [
+      "Bertha Jean Crosley"
+    ]
+  },
+  "anchors": [
+    "David Vere Crosley",
+    "2810 Daisy Ave.",
+    "Cairo, Kan.",
+    "Bertha Jean",
+    "Patterson & Snively Chapel",
+    "Green Hills Memorial Park"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed crops of doc_14.jpg. No numeric calendar date of death appears in the clipping (only 'died in a local hospital Friday')."
+}

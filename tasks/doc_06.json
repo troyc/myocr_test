@@ -1,0 +1,46 @@
+{
+  "doc_id": "doc_06",
+  "image_file": "doc_06.jpg",
+  "difficulty": "hard",
+  "medium": "handwritten",
+  "archetype": "table_household",
+  "prompt": "Extract every member of the Nicholas Gast household (Dwelling No. 952, Family No. 1489, lines 26–33, beginning with 'Gast Nicholas' and ending with 'Gast William') from this 1870 U.S. Census schedule (Page 177, 4th Ward Louisville, Jefferson County, Kentucky). Do not include 'Gast Kate' on line 24 (who belongs to Dwelling 951). Transcribe each person's name verbatim in the 'Surname Given' order written on the form. Expand 'Do' (ditto) marks in the birthplace column to the preceding birthplace ('Kourhessen'). Use integers for line_number and age, booleans (true if marked '/', false if blank) for father_foreign_born (col. 11), mother_foreign_born (col. 12), and attended_school (col. 15), null for any blank/unwritten cells, '[illegible]' for any truly unreadable glyphs, and YYYY-MM-DD (or YYYY-MM/YYYY if partial) for any dates.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "line_number": {"type": "integer"},
+            "name": {"type": "string"},
+            "age": {"type": "integer"},
+            "sex": {"type": "string"},
+            "color": {"type": "string"},
+            "occupation": {"type": ["string", "null"]},
+            "birthplace": {"type": "string"},
+            "father_foreign_born": {"type": "boolean"},
+            "mother_foreign_born": {"type": "boolean"},
+            "attended_school": {"type": "boolean"}
+          },
+          "required": [
+            "line_number",
+            "name",
+            "age",
+            "sex",
+            "color",
+            "occupation",
+            "birthplace",
+            "father_foreign_born",
+            "mother_foreign_born",
+            "attended_school"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["rows"],
+    "additionalProperties": false
+  }
+}

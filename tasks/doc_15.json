@@ -1,0 +1,53 @@
+{
+  "doc_id": "doc_15",
+  "image_file": "doc_15.png",
+  "difficulty": "easy",
+  "medium": "printed",
+  "archetype": "table_household",
+  "prompt": "Transcribe every entry listed under the \"ELLIOTT\" heading on this page of New Cemetery Records (from \"Abbie\" through \"William K.\", excluding the \"EDMONDS (cont'd)\" entries above and the \"ELLIS\" entry below). For each entry in top-to-bottom order, extract: name (given name/initials as printed under ELLIOTT), birth_date (formatted as YYYY-MM-DD, or YYYY-MM/YYYY if partial, or null if not stated), death_date (formatted as YYYY-MM-DD, or YYYY-MM/YYYY if partial, or null if not stated), age_at_death (verbatim age string after \"ae.\" or \"d.\" if stated, e.g., \"7 yrs.\" or \"37 yrs., 8 mos., 8 days\", or null if not stated), parents (parent text after \"dau. of\" or \"son of\" if stated, or null), and spouse (spouse name after \"Wife of\" or \"Husb. of\" if stated, or null). Use null for any blank or unwritten field, and \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "birth_date": {
+              "type": ["string", "null"]
+            },
+            "death_date": {
+              "type": ["string", "null"]
+            },
+            "age_at_death": {
+              "type": ["string", "null"]
+            },
+            "parents": {
+              "type": ["string", "null"]
+            },
+            "spouse": {
+              "type": ["string", "null"]
+            }
+          },
+          "required": [
+            "name",
+            "birth_date",
+            "death_date",
+            "age_at_death",
+            "parents",
+            "spouse"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Typewritten cemetery inscription compilation (p. 120), 17 entries under the ELLIOTT heading."
+}

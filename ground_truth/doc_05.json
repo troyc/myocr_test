@@ -1,0 +1,30 @@
+{
+  "doc_id": "doc_05",
+  "archetype": "field_extraction",
+  "expected": {
+    "family_surname": "Myers",
+    "left_person_name": "Norman L. Myers",
+    "left_person_birth_date": "1927-08-23",
+    "left_person_death_date": "2001-04-09",
+    "right_person_name": "Dorothy M. Myers",
+    "right_person_birth_date": "1931-01-14",
+    "right_person_death_date": null,
+    "central_wreath_inscription": "TOGETHER FOREVER"
+  },
+  "acceptable_variants": {
+    "left_person_name": ["Norman L Myers", "Norman L."],
+    "right_person_name": ["Dorothy M Myers", "Dorothy M."]
+  },
+  "anchors": [
+    "Myers",
+    "Norman L. Myers",
+    "1927-08-23",
+    "2001-04-09",
+    "Dorothy M. Myers",
+    "1931-01-14",
+    "TOGETHER FOREVER"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from 3x zoomed crop: MYERS / \"PARTNERS\" / NORMAN L. AUG. 23, 1927 APR. 9, 2001 / TOGETHER FOREVER / DOROTHY M. JAN. 14, 1931 (no death date plate attached for Dorothy M.)."
+}

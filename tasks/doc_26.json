@@ -1,0 +1,70 @@
+{
+  "doc_id": "doc_26",
+  "image_file": "doc_26.jpg",
+  "difficulty": "hard",
+  "medium": "handwritten",
+  "archetype": "verification_negative",
+  "prompt": "Examine line 21 of this 1950 U.S. Census of Population and Housing sheet (E.D. 56-49, Sheet 72) to verify whether it records Norma Simmons (born ~1929, age ~21, daughter of Fred J. and Vertreese Simmons). Set `target_present` to true only if line 21 records Norma Simmons (or a daughter Norma in a Simmons household); otherwise set `target_present` to false and extract what is actually written on line 21 into `observed_entry` (`name` exactly as written in column 7, `relationship`, `race`, `sex`, `age`, `marital_status`, `birthplace`, `occupation`, `industry`, and `class_of_worker`). Use null for any blank/unwritten field and \"[illegible]\" for any truly unreadable glyphs. Format any full dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial).",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "target_present": {
+        "type": "boolean"
+      },
+      "observed_entry": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "relationship": {
+            "type": ["string", "null"]
+          },
+          "race": {
+            "type": ["string", "null"]
+          },
+          "sex": {
+            "type": ["string", "null"]
+          },
+          "age": {
+            "type": ["integer", "null"]
+          },
+          "marital_status": {
+            "type": ["string", "null"]
+          },
+          "birthplace": {
+            "type": ["string", "null"]
+          },
+          "occupation": {
+            "type": ["string", "null"]
+          },
+          "industry": {
+            "type": ["string", "null"]
+          },
+          "class_of_worker": {
+            "type": ["string", "null"]
+          }
+        },
+        "required": [
+          "name",
+          "relationship",
+          "race",
+          "sex",
+          "age",
+          "marital_status",
+          "birthplace",
+          "occupation",
+          "industry",
+          "class_of_worker"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "target_present",
+      "observed_entry"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "1950 U.S. Census verification check on line 21 (Jefferson County, KY, E.D. 56-49, Sheet 72)."
+}

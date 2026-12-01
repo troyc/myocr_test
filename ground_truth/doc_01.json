@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_01",
+  "archetype": "field_extraction",
+  "expected": {
+    "full_name": "Fred Jackson Simmons",
+    "serial_number": "4444",
+    "order_number": "4195",
+    "date_of_birth": "1900-02-03",
+    "present_occupation": "Pulling slack",
+    "employer_name": "Frank C. Wilson",
+    "nearest_relative_name": "Wiley Patterson Simmons",
+    "registrar_name": "Edna White McCampbell",
+    "registration_date": "1918-09-12"
+  },
+  "acceptable_variants": {
+    "employer_name": ["Frank C Wilson"],
+    "registrar_name": ["Edna White Mc Campbell"]
+  },
+  "anchors": [
+    "Fred Jackson Simmons",
+    "4444",
+    "4195",
+    "1900-02-03",
+    "Pulling slack",
+    "Frank C. Wilson",
+    "Wiley Patterson Simmons",
+    "Edna White McCampbell",
+    "1918-09-12"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed crops of both front and back card panels. Line 1 reads 'Fred Jackson Simmons' while signature reads 'Fred Jack Simmons'; line 16 reads 'Pulling slack'; line 17 reads 'Frank C. Wilson'; line 19 reads 'Wiley Patterson Simmons'; Registrar's Report reads 'Edna White McCampbell' and 'Sept. 12, 1918'."
+}

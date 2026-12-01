@@ -1,0 +1,49 @@
+{
+  "doc_id": "doc_39",
+  "archetype": "field_extraction",
+  "expected": {
+    "serial_number": "U-1772",
+    "full_name": "DAVID VERE CROSLEY",
+    "residence_address": "219 Ave. G, Redondo Beach, L.A., Calif.",
+    "telephone": "Redondo 9170",
+    "date_of_birth": "1893-09-18",
+    "birthplace": "Pratt Co., Kansas",
+    "contact_person": "Bertha J. Crosley",
+    "employer": "Hugh Murray, 3006 W. 7, Los Angeles, Calif.",
+    "place_of_employment": "1209 Pine, Long Beach, L.A., Calif."
+  },
+  "acceptable_variants": {
+    "serial_number": [
+      "U 1772",
+      "U1772"
+    ],
+    "residence_address": [
+      "219 Ave G, Redondo Beach, L.A., Calif.",
+      "219 Ave. G., Redondo Beach, L.A., Calif.",
+      "219 Ave. G, Redondo Beach, L. A., Calif.",
+      "219 Ave G, Redondo Beach, LA, Calif.",
+      "219 Ave. G, Redondo Beach, Los Angeles, Calif.",
+      "219 Ave. G, Redondo Beach, L.A., CA"
+    ],
+    "birthplace": [
+      "Pratt Co. Kansas",
+      "Pratt County, Kansas",
+      "Pratt Co., KS"
+    ],
+    "employer": [
+      "Hugh Murray, 3006 W. 7 - Los Angeles, Calif.",
+      "Hugh Murray, 3006 W. 7th, Los Angeles, Calif.",
+      "Hugh Murray, 3006 W. 7, Los Angeles, CA"
+    ],
+    "place_of_employment": [
+      "1209 Pine, Long Beach, L. A., Calif.",
+      "1209 Pine, Long Beach, LA, Calif.",
+      "1209 Pine, Long Beach, Los Angeles, Calif.",
+      "1209 Pine, Long Beach, L.A., CA"
+    ]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from 2x zoomed PIL crops of doc_39.png: contact person 'Bertha J. Crosley' has a dark ink smudge on 'J.'; employer address reads '3006 W. 7 - Los Angeles, Calif.'; place of employment reads '1209 Pine Long Beach L.A. Calif.'."
+}

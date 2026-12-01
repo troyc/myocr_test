@@ -1,0 +1,56 @@
+{
+  "doc_id": "doc_36",
+  "image_file": "doc_36.jpg",
+  "difficulty": "medium",
+  "medium": "handwritten",
+  "archetype": "field_extraction",
+  "prompt": "Extract the following marriage record fields from this handwritten marriage license and certificate: marriage date (formatted as YYYY-MM-DD), groom's full name, groom's age (integer), groom's occupation, groom's residence (from the Marriage Certificate section), bride's full name, bride's age (integer), bride's residence, and the officiant's full name. Return null for any blank or unwritten field, and use \"[illegible]\" only for truly unreadable text.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "marriage_date": {
+        "type": "string"
+      },
+      "groom_name": {
+        "type": "string"
+      },
+      "groom_age": {
+        "type": "integer"
+      },
+      "groom_occupation": {
+        "type": "string"
+      },
+      "groom_residence": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "bride_name": {
+        "type": "string"
+      },
+      "bride_age": {
+        "type": "integer"
+      },
+      "bride_residence": {
+        "type": "string"
+      },
+      "officiant_name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "marriage_date",
+      "groom_name",
+      "groom_age",
+      "groom_occupation",
+      "groom_residence",
+      "bride_name",
+      "bride_age",
+      "bride_residence",
+      "officiant_name"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Handwritten 1950 Jefferson County, Kentucky marriage license and certificate with blank husband residence line and cursive street address."
+}

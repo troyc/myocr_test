@@ -1,0 +1,101 @@
+{
+  "doc_id": "doc_23",
+  "image_file": "doc_23.jpg",
+  "difficulty": "hard",
+  "medium": "handwritten",
+  "archetype": "table_household",
+  "prompt": "Extract every member of the John Lovell household (dwelling 241, family 241, lines 57 through 61) from this 1900 U.S. Census sheet. Return rows in line order from line 57 to line 61. For each person, extract 'line_number' (integer), 'name' (in 'First [Middle] Last' order, expanding surname ditto marks), 'relation' (as written, e.g., 'Head', 'Wife', 'Daught'), 'race', 'sex', 'birth_date' (formatted as YYYY-MM), 'age' (as written, using fractional strings like '10/12' for infants under 1 year), 'marital_status', 'years_married' (integer or null), 'children_born' (integer or null), 'children_living' (integer or null), 'birthplace', 'father_birthplace', 'mother_birthplace', and 'occupation' (or null if blank). Use null for blank or unwritten fields, \"[illegible]\" for truly unreadable glyphs, and YYYY-MM-DD (or YYYY-MM / YYYY if partial) for any dates.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "line_number": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "race": {
+              "type": "string"
+            },
+            "sex": {
+              "type": "string"
+            },
+            "birth_date": {
+              "type": "string"
+            },
+            "age": {
+              "type": "string"
+            },
+            "marital_status": {
+              "type": "string"
+            },
+            "years_married": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "children_born": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "children_living": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "birthplace": {
+              "type": "string"
+            },
+            "father_birthplace": {
+              "type": "string"
+            },
+            "mother_birthplace": {
+              "type": "string"
+            },
+            "occupation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "line_number",
+            "name",
+            "relation",
+            "race",
+            "sex",
+            "birth_date",
+            "age",
+            "marital_status",
+            "years_married",
+            "children_born",
+            "children_living",
+            "birthplace",
+            "father_birthplace",
+            "mother_birthplace",
+            "occupation"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "1900 U.S. Census household 241/241 (lines 57-61)."
+}

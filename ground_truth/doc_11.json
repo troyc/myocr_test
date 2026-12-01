@@ -1,0 +1,34 @@
+{
+  "doc_id": "doc_11",
+  "archetype": "field_extraction",
+  "expected": {
+    "deceased_name": "Joshua B Myers",
+    "date_of_death": "1949-12-10",
+    "date_of_birth": "1874-04-01",
+    "age": 75,
+    "occupation": "Carpenter",
+    "father_name": "John Myers",
+    "mother_maiden_name": "Unknown",
+    "immediate_cause_of_death": "Coronary occlusion",
+    "cemetery_name": "Resthaven"
+  },
+  "acceptable_variants": {
+    "deceased_name": [
+      "Joshua B. Myers"
+    ],
+    "immediate_cause_of_death": [
+      "Coronary occlusion (12 hrs)",
+      "Coronary occlusion (12 hrs.)"
+    ]
+  },
+  "anchors": [
+    "Joshua B Myers",
+    "1949-12-10",
+    "1874-04-01",
+    "Coronary occlusion",
+    "Resthaven"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed crops of doc_11.jpg. Box 8 year '1874' has a slight overstrike on the '8' but clearly reads 1874 (consistent with age 75 in Dec 1949). Box 18 I(a) is handwritten cursive 'Coronary occlusion'; Box 24c is handwritten cursive 'Resthaven'."
+}

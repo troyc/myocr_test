@@ -1,0 +1,28 @@
+{
+  "doc_id": "doc_31",
+  "archetype": "transcription",
+  "expected": {
+    "transcription": "Ordered, that William Jackson, John Swim, Daniel Newcombe and Jonathan Morgan or any three of them, being first sworn before a Justice of this County, appraise the Slaves (if any) and personal Estate of John Haff deced, and return an account thereof to the Court.\nAbel Crosley is appointed Overseer of the road in the room of John M.Cartney, and it is ordered that he cause the same to be cleared and kept in good repair.",
+    "anchors": {
+      "page_number": "172",
+      "decedent_name": "John Haff",
+      "overseer_appointed": "Abel Crosley",
+      "previous_overseer": "John M.Cartney"
+    }
+  },
+  "acceptable_variants": {
+    "anchors.previous_overseer": [
+      "John M'Cartney",
+      "John McCartney"
+    ]
+  },
+  "anchors": [
+    "172",
+    "John Haff",
+    "Abel Crosley",
+    "John M.Cartney"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed PIL crops of page 172. 'Crosley' uses a single medial long-s before 'l'. 'M.Cartney' has a baseline dot between M and C. 'deced' has a slightly raised final 'd'."
+}

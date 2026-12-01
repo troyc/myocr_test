@@ -1,0 +1,53 @@
+{
+  "doc_id": "doc_16",
+  "image_file": "doc_16.jpg",
+  "difficulty": "medium",
+  "medium": "handwritten",
+  "archetype": "field_extraction",
+  "prompt": "Extract the requested fields from this Tennessee Certificate of Death as visibly written on the document. Format all dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial). Use null for any blank or unwritten field, and \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "full_name": {
+        "type": "string"
+      },
+      "sex": {
+        "type": "string"
+      },
+      "date_of_birth": {
+        "type": ["string", "null"]
+      },
+      "date_of_death": {
+        "type": ["string", "null"]
+      },
+      "residence_address": {
+        "type": ["string", "null"]
+      },
+      "father_name": {
+        "type": ["string", "null"]
+      },
+      "mother_maiden_name": {
+        "type": ["string", "null"]
+      },
+      "principal_cause_of_death": {
+        "type": ["string", "null"]
+      },
+      "burial_place": {
+        "type": ["string", "null"]
+      }
+    },
+    "required": [
+      "full_name",
+      "sex",
+      "date_of_birth",
+      "date_of_death",
+      "residence_address",
+      "father_name",
+      "mother_maiden_name",
+      "principal_cause_of_death",
+      "burial_place"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Handwritten cursive death certificate with faint pencil annotations in the cause-of-death block."
+}

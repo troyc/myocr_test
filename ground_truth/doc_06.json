@@ -1,0 +1,120 @@
+{
+  "doc_id": "doc_06",
+  "archetype": "table_household",
+  "expected": {
+    "rows": [
+      {
+        "line_number": 26,
+        "name": "Gast Nicholas",
+        "age": 48,
+        "sex": "M",
+        "color": "W",
+        "occupation": "Brickmason",
+        "birthplace": "Kourhessen",
+        "father_foreign_born": true,
+        "mother_foreign_born": true,
+        "attended_school": false
+      },
+      {
+        "line_number": 27,
+        "name": "Gast Veronica",
+        "age": 44,
+        "sex": "F",
+        "color": "W",
+        "occupation": "Keep house",
+        "birthplace": "Kourhessen",
+        "father_foreign_born": true,
+        "mother_foreign_born": true,
+        "attended_school": false
+      },
+      {
+        "line_number": 28,
+        "name": "Gast Melghol",
+        "age": 21,
+        "sex": "M",
+        "color": "W",
+        "occupation": "Sadler",
+        "birthplace": "Kourhessen",
+        "father_foreign_born": true,
+        "mother_foreign_born": true,
+        "attended_school": false
+      },
+      {
+        "line_number": 29,
+        "name": "Gast Frank",
+        "age": 14,
+        "sex": "M",
+        "color": "W",
+        "occupation": "At school",
+        "birthplace": "Kourhessen",
+        "father_foreign_born": true,
+        "mother_foreign_born": true,
+        "attended_school": true
+      },
+      {
+        "line_number": 30,
+        "name": "Gast Pauline",
+        "age": 12,
+        "sex": "F",
+        "color": "W",
+        "occupation": "At school",
+        "birthplace": "Kourhessen",
+        "father_foreign_born": true,
+        "mother_foreign_born": true,
+        "attended_school": true
+      },
+      {
+        "line_number": 31,
+        "name": "Gast Joseph",
+        "age": 10,
+        "sex": "M",
+        "color": "W",
+        "occupation": "At School",
+        "birthplace": "Kourhessen",
+        "father_foreign_born": true,
+        "mother_foreign_born": true,
+        "attended_school": true
+      },
+      {
+        "line_number": 32,
+        "name": "Gast Josephine",
+        "age": 7,
+        "sex": "F",
+        "color": "W",
+        "occupation": null,
+        "birthplace": "Kourhessen",
+        "father_foreign_born": true,
+        "mother_foreign_born": true,
+        "attended_school": false
+      },
+      {
+        "line_number": 33,
+        "name": "Gast William",
+        "age": 2,
+        "sex": "M",
+        "color": "W",
+        "occupation": null,
+        "birthplace": "Kentucky",
+        "father_foreign_born": true,
+        "mother_foreign_born": true,
+        "attended_school": false
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "rows[0].name": ["Nicholas Gast"],
+    "rows[1].name": ["Veronica Gast"],
+    "rows[1].occupation": ["Keep house", "Keeping house"],
+    "rows[2].name": ["Gast Melghob", "Melghol Gast", "Melghob Gast"],
+    "rows[2].occupation": ["Saddler"],
+    "rows[3].name": ["Frank Gast"],
+    "rows[4].name": ["Pauline Gast"],
+    "rows[5].name": ["Joseph Gast"],
+    "rows[6].name": ["Josephine Gast"],
+    "rows[7].name": ["William Gast"]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Dwelling 952, Family 1489 (lines 26-33). Terminal letter of 'Gast Melghol' (line 28) is slightly ambiguous between 'l' and 'b'. Occupation on line 28 is spelled 'Sadler'. Note col. 19 (male citizen 21+) is blank on line 26."
+}

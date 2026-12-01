@@ -1,0 +1,34 @@
+{
+  "doc_id": "doc_10",
+  "image_file": "doc_10.png",
+  "difficulty": "hard",
+  "medium": "handwritten",
+  "archetype": "field_extraction",
+  "prompt": "Extract the following 9 fields from this West Virginia Standard Certificate of Death: register_number (top right), full_name (Item 2), date_of_birth (Item 6), age (Item 7, formatted as '<N> yrs <N> mos <N> ds'), father_name (Item 10), mother_maiden_name (Item 12), date_of_death (Item 16), cause_of_death (Item 17, text only, excluding any numeric statistical code), and date_of_burial (Item 19). Format all dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial). Use null for any blank/unwritten fields and '[illegible]' for any truly unreadable glyphs.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "register_number": {"type": "string"},
+      "full_name": {"type": "string"},
+      "date_of_birth": {"type": "string"},
+      "age": {"type": "string"},
+      "father_name": {"type": "string"},
+      "mother_maiden_name": {"type": "string"},
+      "date_of_death": {"type": "string"},
+      "cause_of_death": {"type": "string"},
+      "date_of_burial": {"type": "string"}
+    },
+    "required": [
+      "register_number",
+      "full_name",
+      "date_of_birth",
+      "age",
+      "father_name",
+      "mother_maiden_name",
+      "date_of_death",
+      "cause_of_death",
+      "date_of_burial"
+    ],
+    "additionalProperties": false
+  }
+}

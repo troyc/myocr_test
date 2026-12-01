@@ -1,0 +1,39 @@
+{
+  "doc_id": "doc_34",
+  "archetype": "needle_search",
+  "expected": {
+    "entries": [
+      {
+        "page": "53",
+        "name": "Warren A. Gast",
+        "major_or_degree": "Biology, BS",
+        "hometown": "Louisville, Kentucky",
+        "caption_text": "Warren A. Gast Biology, BS Louisville, Kentucky"
+      },
+      {
+        "page": "140",
+        "name": "WARREN A. GAST",
+        "major_or_degree": "Biology",
+        "hometown": null,
+        "caption_text": "WARREN A. GAST, Senior; Biology; Sophomore Class, Vice President; Campus Club; Cosmopolitan Club; Football Team, Captain; Intramurals."
+      },
+      {
+        "page": "197",
+        "name": "Tony Gast",
+        "major_or_degree": null,
+        "hometown": null,
+        "caption_text": "Tony Gast"
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "entries[2].caption_text": [
+      "CAPTAINS Tony Gast",
+      "CAPTAINS / Tony Gast"
+    ]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from full-resolution crops of pages 53, 140, and 197. Three Gast entries total across the three pages."
+}

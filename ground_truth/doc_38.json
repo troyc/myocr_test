@@ -1,0 +1,30 @@
+{
+  "doc_id": "doc_38",
+  "archetype": "transcription",
+  "expected": {
+    "transcription": "Know all men by these presents That I William Halbert and David Evans Are held & firmly bound To John Tylor Chiefe Magistrate of the Comth of Virginia and his Successors in in the Just & full Sum of 150 Dollars To Which payment Well and Truly To be Made and Done We Bind our Selves our Heirs Exrs & Administrators firmly by these presents Witness our hands & Seals this 11th day of March 1809 The Condition of the above Obligation is Such that Should there be no lawfull Cause to obstruct the Marriage of Said William Halbert With Jane Evans Daughter of Said David Evans of this County then the above Obligation to be Void otherwise to Remain in full force & Virtue in law",
+    "anchors": {
+      "obligor_1": "William Halbert",
+      "obligor_2": "David Evans",
+      "bride_name": "Jane Evans",
+      "bond_date": "1809-03-11",
+      "bond_amount": "150 Dollars"
+    }
+  },
+  "acceptable_variants": {
+    "anchors.bond_amount": [
+      "$150",
+      "150 dollars"
+    ]
+  },
+  "anchors": [
+    "William Halbert",
+    "David Evans",
+    "Jane Evans",
+    "1809-03-11",
+    "150 Dollars"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from ultra-zoomed PIL crops of doc_38.jpg (Book 2 Page 311, top entry): clerk wrote 'That I William Halbert and David Evans Are held', 'Tylor', 'Chiefe Magistrate of the Comth', repeated 'in' at end of line 3 and start of line 4, 'Exrs', '11th day of March 1809', 'lawfull', and struck through 'of this Co' after 'Jane Evans'. Boundary ends at 'force & Virtue in law' before signatures and faint witness note ('Benj: Wilson' partially clipped by black strip)."
+}

@@ -1,0 +1,41 @@
+{
+  "doc_id": "doc_18",
+  "image_file": "doc_18.jpg",
+  "difficulty": "medium",
+  "medium": "printed",
+  "archetype": "needle_search",
+  "prompt": "Find all telephone directory entries with the exact surname 'Crosley' (excluding distinct surnames such as 'Crosier' and 'Croslin') in order of appearance. Transcribe each entry's name, address, and telephone number as visibly printed. Format any dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial), use null for any blank or unwritten field, and use \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "address": {
+              "type": ["string", "null"]
+            },
+            "phone": {
+              "type": ["string", "null"]
+            }
+          },
+          "required": [
+            "name",
+            "address",
+            "phone"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "entries"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Printed telephone directory snippet with closely similar surnames (Crosier, Crosley, Croslin, Cross) and fraction house number."
+}

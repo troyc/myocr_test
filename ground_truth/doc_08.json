@@ -1,0 +1,83 @@
+{
+  "doc_id": "doc_08",
+  "archetype": "table_household",
+  "expected": {
+    "rows": [
+      {
+        "line_number": 23,
+        "name": "Elliott Mary E.",
+        "color": "W",
+        "sex": "F",
+        "age": 46,
+        "relationship": null,
+        "marital_status": "Widowed",
+        "occupation": "Keeping house",
+        "attended_school": false,
+        "birthplace": "Massachusetts",
+        "father_birthplace": "Maine",
+        "mother_birthplace": "Mass"
+      },
+      {
+        "line_number": 24,
+        "name": "Elliott Charles",
+        "color": "W",
+        "sex": "M",
+        "age": 20,
+        "relationship": "Son",
+        "marital_status": "Single",
+        "occupation": "Laborer",
+        "attended_school": false,
+        "birthplace": "Illinois",
+        "father_birthplace": "Pennsylvania",
+        "mother_birthplace": "Mass"
+      },
+      {
+        "line_number": 25,
+        "name": "Elliott Abraham",
+        "color": "W",
+        "sex": "M",
+        "age": 15,
+        "relationship": "Son",
+        "marital_status": "Single",
+        "occupation": "At School",
+        "attended_school": true,
+        "birthplace": "Illinois",
+        "father_birthplace": "Penn",
+        "mother_birthplace": "Mass"
+      },
+      {
+        "line_number": 26,
+        "name": "Elliott Abbie",
+        "color": "W",
+        "sex": "F",
+        "age": 15,
+        "relationship": "Daughter",
+        "marital_status": "Single",
+        "occupation": "Without occupation",
+        "attended_school": false,
+        "birthplace": "Illinois",
+        "father_birthplace": "Penn",
+        "mother_birthplace": "Mass"
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "rows[0].name": ["Mary E. Elliott", "Elliott, Mary E."],
+    "rows[0].mother_birthplace": ["Massachusetts", "Mass."],
+    "rows[1].name": ["Charles Elliott", "Elliott, Charles"],
+    "rows[1].occupation": ["Labore", "Leabore", "Leaborer"],
+    "rows[1].father_birthplace": ["Penn", "Penn.", "Pa", "Pa."],
+    "rows[1].mother_birthplace": ["Massachusetts", "Mass."],
+    "rows[2].name": ["Abraham Elliott", "Elliott, Abraham"],
+    "rows[2].father_birthplace": ["Pennsylvania", "Penn.", "Pa", "Pa."],
+    "rows[2].mother_birthplace": ["Massachusetts", "Mass."],
+    "rows[3].name": ["Abbie Elliott", "Elliott, Abbie"],
+    "rows[3].occupation": ["With out occupation"],
+    "rows[3].father_birthplace": ["Pennsylvania", "Penn.", "Pa", "Pa."],
+    "rows[3].mother_birthplace": ["Massachusetts", "Mass."]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Dwelling 36, Family 41 (lines 23-26). Relationship col. 8 is blank on Mary E. Elliott's head line. On line 24, 'Laborer' has a flourished capital 'L' and faint/clipped terminal 'r' ('Leabore'/'Laborer'); col. 14 contains an auditor checkmark rather than months unemployed. On line 26, 'Without occupation' is spaced as 'With out occupation'."
+}

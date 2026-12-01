@@ -1,0 +1,61 @@
+{
+  "doc_id": "doc_30",
+  "image_file": "doc_30.jpg",
+  "difficulty": "extreme",
+  "medium": "handwritten",
+  "archetype": "table_household",
+  "prompt": "Extract the 6 consecutive personal property tax list rows on the right-hand page (page 5, headed 1790) from August 10 (James Clark) through August 13 (ending with Peter Carbaugh, before the August 19 entry for Santford Corder). For each row, extract `date` (carry forward the month and day from the preceding row when left blank for entries on the same day, formatted as YYYY-MM-DD, or YYYY-MM/YYYY if partial), `name` (Persons Names Charged with Taxes), `whites_above_16` (No. of Whites Above 16), `blacks_above_16` (Blacks Above 16), `blacks_under_16` (Do. Under 16), `horses` (Horses), `stud_horses` (Stud Do.), and `rates` (Rates). Use null for any blank/dashed/unwritten cell and \"[illegible]\" for any truly unreadable glyphs.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": ["string", "null"]
+            },
+            "name": {
+              "type": "string"
+            },
+            "whites_above_16": {
+              "type": ["integer", "null"]
+            },
+            "blacks_above_16": {
+              "type": ["integer", "null"]
+            },
+            "blacks_under_16": {
+              "type": ["integer", "null"]
+            },
+            "horses": {
+              "type": ["integer", "null"]
+            },
+            "stud_horses": {
+              "type": ["integer", "null"]
+            },
+            "rates": {
+              "type": ["string", "null"]
+            }
+          },
+          "required": [
+            "date",
+            "name",
+            "whites_above_16",
+            "blacks_above_16",
+            "blacks_under_16",
+            "horses",
+            "stud_horses",
+            "rates"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "1790 Personal Property Tax List, right-hand page (page 5), entries for August 10-13."
+}

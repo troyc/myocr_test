@@ -1,0 +1,194 @@
+{
+  "doc_id": "doc_23",
+  "archetype": "table_household",
+  "expected": {
+    "rows": [
+      {
+        "line_number": 57,
+        "name": "John Lovell",
+        "relation": "Head",
+        "race": "W",
+        "sex": "M",
+        "birth_date": "1866-03",
+        "age": "34",
+        "marital_status": "M",
+        "years_married": 12,
+        "children_born": null,
+        "children_living": null,
+        "birthplace": "Virginia",
+        "father_birthplace": "Virginia",
+        "mother_birthplace": "Virginia",
+        "occupation": "Farmer"
+      },
+      {
+        "line_number": 58,
+        "name": "Sallie B Lovell",
+        "relation": "Wife",
+        "race": "W",
+        "sex": "F",
+        "birth_date": "1867-05",
+        "age": "33",
+        "marital_status": "M",
+        "years_married": 12,
+        "children_born": 3,
+        "children_living": 3,
+        "birthplace": "Tenn",
+        "father_birthplace": "Tenn",
+        "mother_birthplace": "Tenn",
+        "occupation": null
+      },
+      {
+        "line_number": 59,
+        "name": "Sidney V. Lovell",
+        "relation": "Daught",
+        "race": "W",
+        "sex": "F",
+        "birth_date": "1895-10",
+        "age": "4",
+        "marital_status": "S",
+        "years_married": null,
+        "children_born": null,
+        "children_living": null,
+        "birthplace": "Tenn",
+        "father_birthplace": "Virginia",
+        "mother_birthplace": "Tenn",
+        "occupation": null
+      },
+      {
+        "line_number": 60,
+        "name": "Mary L. Lovell",
+        "relation": "Daught",
+        "race": "W",
+        "sex": "F",
+        "birth_date": "1896-10",
+        "age": "3",
+        "marital_status": "S",
+        "years_married": null,
+        "children_born": null,
+        "children_living": null,
+        "birthplace": "Tenn",
+        "father_birthplace": "Virginia",
+        "mother_birthplace": "Tenn",
+        "occupation": null
+      },
+      {
+        "line_number": 61,
+        "name": "Madie Lovell",
+        "relation": "Daught",
+        "race": "W",
+        "sex": "F",
+        "birth_date": "1899-07",
+        "age": "10/12",
+        "marital_status": "S",
+        "years_married": null,
+        "children_born": null,
+        "children_living": null,
+        "birthplace": "Tenn",
+        "father_birthplace": "Virginia",
+        "mother_birthplace": "Tenn",
+        "occupation": null
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "rows[0].name": [
+      "Lovell John",
+      "Lovell, John"
+    ],
+    "rows[0].race": [
+      "White"
+    ],
+    "rows[0].marital_status": [
+      "Married"
+    ],
+    "rows[1].name": [
+      "Sallie B. Lovell",
+      "Lovell Sallie B",
+      "Lovell, Sallie B"
+    ],
+    "rows[1].race": [
+      "White"
+    ],
+    "rows[1].marital_status": [
+      "Married"
+    ],
+    "rows[1].birthplace": [
+      "Tenn.",
+      "Tennessee"
+    ],
+    "rows[1].father_birthplace": [
+      "Tenn.",
+      "Tennessee"
+    ],
+    "rows[1].mother_birthplace": [
+      "Tenn.",
+      "Tennessee"
+    ],
+    "rows[2].name": [
+      "Sidney V Lovell",
+      "Lovell Sidney V."
+    ],
+    "rows[2].relation": [
+      "Daughter"
+    ],
+    "rows[2].race": [
+      "White"
+    ],
+    "rows[2].marital_status": [
+      "Single"
+    ],
+    "rows[2].birthplace": [
+      "Tenn.",
+      "Tennessee"
+    ],
+    "rows[2].mother_birthplace": [
+      "Tenn.",
+      "Tennessee"
+    ],
+    "rows[3].name": [
+      "Mary L Lovell",
+      "Lovell Mary L."
+    ],
+    "rows[3].relation": [
+      "Daughter"
+    ],
+    "rows[3].race": [
+      "White"
+    ],
+    "rows[3].marital_status": [
+      "Single"
+    ],
+    "rows[3].birthplace": [
+      "Tenn.",
+      "Tennessee"
+    ],
+    "rows[3].mother_birthplace": [
+      "Tenn.",
+      "Tennessee"
+    ],
+    "rows[4].name": [
+      "Lovell Madie"
+    ],
+    "rows[4].relation": [
+      "Daughter"
+    ],
+    "rows[4].race": [
+      "White"
+    ],
+    "rows[4].marital_status": [
+      "Single"
+    ],
+    "rows[4].birthplace": [
+      "Tenn.",
+      "Tennessee"
+    ],
+    "rows[4].mother_birthplace": [
+      "Tenn.",
+      "Tennessee"
+    ]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed PIL crops of lines 57-61. Note line 60 reads 'Mary L.' (matching the capital 'L' in 'Lillie' on line 52) and ages are 4, 3, and 10/12 respectively."
+}

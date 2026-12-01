@@ -1,0 +1,32 @@
+{
+  "doc_id": "doc_37",
+  "archetype": "field_extraction",
+  "expected": {
+    "full_name": "David Vere Crosley",
+    "date_of_birth": "1893-09-18",
+    "birthplace": "Cairo, Kansas",
+    "home_address": "Moscow, Kansas",
+    "occupation": "Assistant Cashier in Bank",
+    "employer": "Moscow State Bank",
+    "exemption_claim": null,
+    "precinct": "East Harmony",
+    "registration_date": "1917-06-05"
+  },
+  "acceptable_variants": {
+    "birthplace": [
+      "Cairo Kansas",
+      "Cairo, KS"
+    ],
+    "home_address": [
+      "Moscow Kansas",
+      "Moscow, KS"
+    ],
+    "precinct": [
+      "East Harmony Precinct"
+    ]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed PIL crops of doc_37.png: item 12 (exemption claim) is blank (null); Precinct reads 'East Harmony' in Stevens County, Kansas; Date of registration is 'June 5 - 1917'."
+}

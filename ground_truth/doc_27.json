@@ -1,0 +1,32 @@
+{
+  "doc_id": "doc_27",
+  "archetype": "field_extraction",
+  "expected": {
+    "deceased_name": "Emma E. Haught",
+    "date_of_death": "1928-05-19",
+    "date_of_birth": "1849-02-19",
+    "spouse_name": "Jefferson Haught",
+    "father_name": "Abraham Crosley",
+    "mother_maiden_name": "Elizabeth Holbert",
+    "primary_cause_of_death": "Cerebral Hemorrhage",
+    "informant_name": "Herbert Haught",
+    "place_of_burial": "Shinnston Cem"
+  },
+  "acceptable_variants": {
+    "place_of_burial": [
+      "Shinnston Cem.",
+      "Shinnston Cemetery"
+    ]
+  },
+  "anchors": [
+    "Emma E. Haught",
+    "1928-05-19",
+    "1849-02-19",
+    "Jefferson Haught",
+    "Abraham Crosley",
+    "Elizabeth Holbert"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "All 9 fields verified from zoomed crops of the binary PNG scan. Age 79y 3m 0d matches 1849-02-19 to 1928-05-19. Contributory cause on certificate is 'Arterio-Sclerosis' (excluded by prompt)."
+}

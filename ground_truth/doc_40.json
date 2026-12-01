@@ -1,0 +1,32 @@
+{
+  "doc_id": "doc_40",
+  "archetype": "field_extraction",
+  "expected": {
+    "deceased_name": "Wiley P. Simmons",
+    "date_of_death": "1920-06-18",
+    "age_years": 46,
+    "occupation": "Motorman - Street Car",
+    "father_name": "G. W. Simmons",
+    "mother_maiden_name": "Lucinda Simmons",
+    "cause_of_death": "Acute purulent Appendicitis",
+    "contributory_cause": null,
+    "burial_place": "Greenwood"
+  },
+  "acceptable_variants": {
+    "occupation": [
+      "Motorman, Street Car",
+      "Motorman Street Car"
+    ],
+    "father_name": [
+      "G W Simmons",
+      "G.W. Simmons"
+    ],
+    "burial_place": [
+      "Greenwood Cemetery"
+    ]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed PIL crops of doc_40.jpg: date of death writes '20' over printed '191_' ('June 18, 1920'); contributory/secondary cause in item 17 is blank (null); note also registrar printed name is 'Wm. R. Cochrane, M. D.' (not K.)."
+}

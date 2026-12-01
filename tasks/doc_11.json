@@ -1,0 +1,53 @@
+{
+  "doc_id": "doc_11",
+  "image_file": "doc_11.jpg",
+  "difficulty": "medium",
+  "medium": "handwritten",
+  "archetype": "field_extraction",
+  "prompt": "Extract the following fields from this Kentucky Certificate of Death: deceased_name (Box 3: First, Middle, Last), date_of_death (Box 4, formatted as YYYY-MM-DD), date_of_birth (Box 8, formatted as YYYY-MM-DD), age (Box 9, integer years), occupation (Box 10a, usual occupation), father_name (Box 13), mother_maiden_name (Box 14), immediate_cause_of_death (Box 18, Part I line (a) disease or condition directly leading to death), and cemetery_name (Box 24c). Use null for any blank or unwritten field, and \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "deceased_name": {
+        "type": ["string", "null"]
+      },
+      "date_of_death": {
+        "type": ["string", "null"]
+      },
+      "date_of_birth": {
+        "type": ["string", "null"]
+      },
+      "age": {
+        "type": ["integer", "null"]
+      },
+      "occupation": {
+        "type": ["string", "null"]
+      },
+      "father_name": {
+        "type": ["string", "null"]
+      },
+      "mother_maiden_name": {
+        "type": ["string", "null"]
+      },
+      "immediate_cause_of_death": {
+        "type": ["string", "null"]
+      },
+      "cemetery_name": {
+        "type": ["string", "null"]
+      }
+    },
+    "required": [
+      "deceased_name",
+      "date_of_death",
+      "date_of_birth",
+      "age",
+      "occupation",
+      "father_name",
+      "mother_maiden_name",
+      "immediate_cause_of_death",
+      "cemetery_name"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Kentucky Certificate of Death (1949), typed and cursive handwritten entries."
+}

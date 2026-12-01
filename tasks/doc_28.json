@@ -1,0 +1,37 @@
+{
+  "doc_id": "doc_28",
+  "image_file": "doc_28.jpg",
+  "difficulty": "easy",
+  "medium": "photographic",
+  "archetype": "field_extraction",
+  "prompt": "Extract the inscription details from this flat bronze grave marker photograph: `full_name` (the full name inscribed at the top), `inscription_label` (the single-word relationship label inscribed below the name), `birth_date` (on the left), `death_date` (on the right), and `emblem_organization` (the organization named on the circular emblem between the dates). Format dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial). Use null for any blank/unwritten field and \"[illegible]\" for any truly unreadable glyphs.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "full_name": {
+        "type": ["string", "null"]
+      },
+      "inscription_label": {
+        "type": ["string", "null"]
+      },
+      "birth_date": {
+        "type": ["string", "null"]
+      },
+      "death_date": {
+        "type": ["string", "null"]
+      },
+      "emblem_organization": {
+        "type": ["string", "null"]
+      }
+    },
+    "required": [
+      "full_name",
+      "inscription_label",
+      "birth_date",
+      "death_date",
+      "emblem_organization"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Flat bronze cemetery marker photograph with DAR insignia."
+}

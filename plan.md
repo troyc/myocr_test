@@ -89,27 +89,27 @@ Hygiene rules:
 
 *(Alternate Hard printed candidate: `edwards-1792-nj-baptists-p69` — 1792 printed book with archaic long-ſ `ſ` typography; if included, move one Medium print doc or swap with one Hard census.)*
 
-#### Extreme (8 documents — 1776–1817 paleography, court hands, colonial ledgers)
+#### Extreme (8 documents — 1776–1840 paleography, court hands, colonial ledgers)
 33. `fs-1776-pa-saltworks-abel-crossly` — 1776 Pennsylvania Saltworks account book (`20 1/2 d @ 4/6`, pounds/shillings/pence columns).
 34. `fs-1788-minutes-hampshire-abel-crosley-overseer` — 1788 Hampshire Co., VA Court Minute Book (18th-century secretary/court cursive).
 35. `fs-1790-tax-hampshire-abel-crosley` — 1790 Hampshire Co., VA Personal Property Tax List (columnar archaic ledger).
 36. `fs-1792-deed-hampshire-simkins-tipton` — 1792 Hampshire Co. lease witness paleography test: reads **Sylvester Tipton** (disproving machine-read "Tilton").
-37. `fs-1793-will-abel-crosley` — 1793 Will of Abel Crosley (long-form cursive/WPA copy, verbatim clause transcription).
+37. `fs-1840-probate-abraham-good-hampshire` — 1840 Hampshire Co., VA probate court order for Abraham Good's will (replaced typed WPA copy `fs-1793-will-abel-crosley` so Extreme remains 100% real handwritten archival scans).
 38. `fs-1793-inventory-abel-crosley` — 1793 estate inventory & appraisement (itemized archaic terms + `£/s/d` values).
 39. `fs-1794-deed-hampshire-campbell-heirs-taylor` — 1794 Hampshire Co. deed indenture (heirs list + bounds/dates).
-40. `fs-1796-will-michael-holbert-loudoun` — 1796 Loudoun Co., VA Will Book E (dense 18th-century cursive).
+40. `wvvrr-1809-marriage-halbert-evans` — 1809 Harrison Co., VA Marriage Bond Book 2, p. 311 (replaced low-res viewer screenshot `fs-1796-will-michael-holbert-loudoun` with 5520×5075 archival scan).
 
-*(Extreme/Hard alternates on hand: `fs-1808-deed-hampshire-va-crosley-ruth`, `pike-il-guardianship-1874-elliott`, `adams-chancery-1889-sturgess-p371`.)*
+*(Phase 3 image hygiene note: `payson-new-cemetery-1963-elliott`, `fs-1917-wwi-draft-david-crosley`, and `fs-1942-wwii-draft-david-crosley` were cropped to remove FamilySearch viewer chrome and transcription sidebars.)*
 
 ### Task Archetypes (5 Types Across the 40 Docs)
 
 | Archetype | Count | Output Shape | Example Task |
 |---|---:|---|---|
-| `field_extraction` | 14 | Flat JSON object of typed fields | Extract deceased name, DOD, DOB, birthplace, father, mother, informant, cause of death from a certificate. |
-| `table_household` | 10 | JSON array of row objects | Extract every member of the target household (name, relation, sex, race, age, marital status, birthplace, occupation) from a 40-line census page. |
-| `needle_search` | 6 | JSON array of matching entries | Find all entries matching surname `Gast` in the city directory page and extract name, spouse, occupation, and street address. |
-| `transcription` | 7 | JSON `{ "transcription": "...", "anchors": {...} }` | Transcribe verbatim a targeted paragraph, will bequest, court minute, or ledger block, plus key anchor fields. |
-| `verification_negative` | 3 | JSON `{ "target_present": bool, "observed_entry": {...}, "discrepancy": "..." }` | Check whether a claimed person/spelling appears on the page, and report the actual text/person written there (prevents blind `false` guessing). |
+| `field_extraction` | 16 | Flat JSON object of typed fields | Extract deceased name, DOD, DOB, birthplace, father, mother, informant, cause of death from a certificate. |
+| `table_household` | 9 | JSON `{ "rows": [...] }` | Extract every member of the target household or ledger/inventory rows from a dense census, tax list, or account book. |
+| `needle_search` | 6 | JSON `{ "entries": [...] }` | Find all entries matching a target surname in a city directory, phone book, newspaper, or yearbook. |
+| `transcription` | 6 | JSON `{ "transcription": "...", "anchors": {...} }` | Transcribe verbatim a targeted will/probate order, deed, marriage bond, court minute, or pension page, plus key anchor fields. |
+| `verification_negative` | 3 | JSON `{ "target_present": bool, "observed_entry": {...} }` | Check whether a claimed person/spelling appears on the page, and report the actual text/person written there (prevents blind `false` guessing). |
 
 ---
 

@@ -1,0 +1,56 @@
+{
+  "doc_id": "doc_22",
+  "archetype": "needle_search",
+  "expected": {
+    "entries": [
+      {
+        "name": "WARREN ANTHONY GAST",
+        "page": "Page Thirteen",
+        "nickname": "Tony",
+        "activities_or_role": "Football, Basketball, Student Council, Social Improvement Club, Cotillion Club, Teen-Age Club",
+        "ambition": "To finish high school and college."
+      },
+      {
+        "name": "Tony Gast",
+        "page": "Page Fifty-one",
+        "nickname": null,
+        "activities_or_role": "Co-Captain, Tackle",
+        "ambition": null
+      },
+      {
+        "name": "Michael Gast",
+        "page": "Page Forty-four",
+        "nickname": null,
+        "activities_or_role": null,
+        "ambition": null
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "entries[0].page": [
+      "Page 13",
+      "13"
+    ],
+    "entries[0].ambition": [
+      "To finish high school and college"
+    ],
+    "entries[1].page": [
+      "Page 51",
+      "51"
+    ],
+    "entries[1].activities_or_role": [
+      "Co-Captain; Tackle",
+      "Co-Captain / Tackle",
+      "Co-Captain Tackle",
+      "Tackle"
+    ],
+    "entries[2].page": [
+      "Page 44",
+      "44"
+    ]
+  },
+  "anchors": [],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified across zoomed PIL crops of all three yearbook pages. Note 'Page Thirteen' at the bottom of the left page is partially clipped at the bottom edge but remains legible."
+}

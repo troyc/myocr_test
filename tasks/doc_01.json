@@ -1,0 +1,35 @@
+{
+  "doc_id": "doc_01",
+  "image_file": "doc_01.jpg",
+  "difficulty": "medium",
+  "medium": "handwritten",
+  "archetype": "field_extraction",
+  "prompt": "Read both sides of this U.S. World War I Draft Registration Card (Registration Card on the left, Registrar's Report on the right) and extract the following fields:\n- full_name: registrant's full name from line 1 (First, Middle, Last)\n- serial_number: serial number at the top left\n- order_number: order number at the top right\n- date_of_birth: registrant's date of birth in YYYY-MM-DD format (or YYYY-MM / YYYY if partial)\n- present_occupation: present occupation from line 16\n- employer_name: employer's name from line 17\n- nearest_relative_name: nearest relative's full name from line 19\n- registrar_name: registrar's signed name above 'Signature of Registrar'\n- registration_date: date of registration in YYYY-MM-DD format (or YYYY-MM / YYYY if partial)\n\nUse null for any blank or unwritten field, and \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "full_name": { "type": ["string", "null"] },
+      "serial_number": { "type": ["string", "null"] },
+      "order_number": { "type": ["string", "null"] },
+      "date_of_birth": { "type": ["string", "null"] },
+      "present_occupation": { "type": ["string", "null"] },
+      "employer_name": { "type": ["string", "null"] },
+      "nearest_relative_name": { "type": ["string", "null"] },
+      "registrar_name": { "type": ["string", "null"] },
+      "registration_date": { "type": ["string", "null"] }
+    },
+    "required": [
+      "full_name",
+      "serial_number",
+      "order_number",
+      "date_of_birth",
+      "present_occupation",
+      "employer_name",
+      "nearest_relative_name",
+      "registrar_name",
+      "registration_date"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "WWI Selective Service registration card with front and back panels side-by-side."
+}

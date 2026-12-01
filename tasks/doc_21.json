@@ -1,0 +1,45 @@
+{
+  "doc_id": "doc_21",
+  "image_file": "doc_21.jpg",
+  "difficulty": "extreme",
+  "medium": "handwritten",
+  "archetype": "table_household",
+  "prompt": "Extract every itemized inventory line on the left-hand page (labeled 331 in the top-left circle), from the first line ('a Salt box and pair of Scales') down through the last line before 'Total' ('a Note on Patrick Ryle'). Do not include the 'Total' line or anything on the right-hand page (labeled 332). For each row, extract 'item' (the handwritten description on that line, excluding trailing leader dots and the right-hand total column, and omitting any left-margin note) and the right-hand appraisal value split into integer 'pounds', 'shillings', and 'pence'. Use null for blank or unwritten fields, \"[illegible]\" for truly unreadable glyphs, and YYYY-MM-DD (or YYYY-MM / YYYY if partial) for any dates.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "string"
+            },
+            "pounds": {
+              "type": "integer"
+            },
+            "shillings": {
+              "type": "integer"
+            },
+            "pence": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "item",
+            "pounds",
+            "shillings",
+            "pence"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "14-row inventory table on page 331 with archaic £/s/d amounts."
+}

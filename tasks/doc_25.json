@@ -1,0 +1,57 @@
+{
+  "doc_id": "doc_25",
+  "image_file": "doc_25.jpg",
+  "difficulty": "extreme",
+  "medium": "handwritten",
+  "archetype": "table_household",
+  "prompt": "Extract all 9 ledger entries in the 'Sundries Dr. to Cash' section dated '30th' on the left-hand page (page 12), from 'Sylvester Tilton' through 'Thomas Letts' (stopping at the horizontal rule above 'Saltworks Dr to Sundries'). For each row, extract 'folio_1' (first left-margin integer), 'folio_2' (second left-margin integer), 'name' (the payee's full name), 'payment_note' (the payment phrase immediately following the name, e.g., 'pd him'), and the right-hand currency amount split into integers 'pounds', 'shillings', and 'pence' (treat dashes '-' in any currency column as 0). Use null for blank or unwritten fields, \"[illegible]\" for truly unreadable glyphs, and YYYY-MM-DD (or YYYY-MM / YYYY if partial) for any dates.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "folio_1": {
+              "type": "integer"
+            },
+            "folio_2": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "payment_note": {
+              "type": "string"
+            },
+            "pounds": {
+              "type": "integer"
+            },
+            "shillings": {
+              "type": "integer"
+            },
+            "pence": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "folio_1",
+            "folio_2",
+            "name",
+            "payment_note",
+            "pounds",
+            "shillings",
+            "pence"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "1776 account book 'Sundries Dr. to Cash' (30th) 9-row table on page 12."
+}

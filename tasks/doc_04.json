@@ -1,0 +1,27 @@
+{
+  "doc_id": "doc_04",
+  "image_file": "doc_04.jpg",
+  "difficulty": "easy",
+  "medium": "photographic",
+  "archetype": "field_extraction",
+  "prompt": "Read the flat grave marker in this photograph and extract the following fields:\n- full_name: full name inscribed on the marker\n- birth_date: birth date in YYYY-MM-DD format (or YYYY-MM / YYYY if only partial date is inscribed)\n- death_date: death date in YYYY-MM-DD format (or YYYY-MM / YYYY if only partial date is inscribed)\n- epitaph: any epitaph or motto text inscribed on the marker, or null if none is inscribed\n- military_inscription: any military branch, rank, or war text inscribed on the marker, or null if none is inscribed\n\nUse null for any blank or unwritten field, and \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "full_name": { "type": ["string", "null"] },
+      "birth_date": { "type": ["string", "null"] },
+      "death_date": { "type": ["string", "null"] },
+      "epitaph": { "type": ["string", "null"] },
+      "military_inscription": { "type": ["string", "null"] }
+    },
+    "required": [
+      "full_name",
+      "birth_date",
+      "death_date",
+      "epitaph",
+      "military_inscription"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Flat grave marker photograph with month-year dates and ornamental border."
+}

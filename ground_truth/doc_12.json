@@ -1,0 +1,39 @@
+{
+  "doc_id": "doc_12",
+  "archetype": "verification_negative",
+  "expected": {
+    "target_present": false,
+    "observed_entry": {
+      "observed_name": "Sylvester Tipton",
+      "county": "Hampshire County",
+      "court_proof_date": "1792-08-28",
+      "grantor": "Denny Fairfax",
+      "grantee": "Dickeson Simkins",
+      "signed_by_mark": true
+    }
+  },
+  "acceptable_variants": {
+    "observed_entry.observed_name": [
+      "Sylvester his mark Tipton",
+      "Sylvester (his mark) Tipton"
+    ],
+    "observed_entry.county": [
+      "Hampshire",
+      "Hampshire County, Virginia",
+      "Hampshire Co."
+    ],
+    "observed_entry.grantee": [
+      "Dickesen Simkins"
+    ]
+  },
+  "anchors": [
+    "Sylvester Tipton",
+    "Hampshire County",
+    "1792-08-28",
+    "Denny Fairfax",
+    "Dickeson Simkins"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed crops of doc_12.jpg right-hand page. Both the subscribing witness block ('Sylvester [his mark] Tipton') and the 28 August 1792 court proof ('Sylvester Tipton, John Dixon and Abraham Monnett') clearly show a descender on 'p' in 'Tipton', not 'Tilton'. Grantee is written 'Dickeson Simkins' in the deed body and court proof, and 'Dickesen Simkins' in the copied signature."
+}

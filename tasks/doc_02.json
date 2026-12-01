@@ -1,0 +1,35 @@
+{
+  "doc_id": "doc_02",
+  "image_file": "doc_02.jpg",
+  "difficulty": "hard",
+  "medium": "handwritten",
+  "archetype": "field_extraction",
+  "prompt": "Read the marriage license application and certificate on the LEFT page of this two-page Clark County, Indiana ledger spread (page 418, number 11973, for David L. Myers and Mary E. Bishop) and extract the following fields strictly as written:\n- groom_name: full name of the male applicant\n- groom_birth_date: male applicant's birth date as written on line 4, in YYYY-MM-DD format (or YYYY-MM / YYYY if partial)\n- groom_occupation: male applicant's present occupation on line 6\n- groom_father_name: full name of the male applicant's father on line 9\n- bride_name: full name of the female applicant\n- bride_birth_date: female applicant's birth date as written on line 4, in YYYY-MM-DD format (or YYYY-MM / YYYY if partial)\n- bride_father_name: full name of the female applicant's father on line 7\n- bride_consent_note: handwritten consent note written directly below the female applicant's sworn affidavit ('Subscribed and sworn to...')\n- marriage_date: date of marriage solemnization in the bottom certificate, in YYYY-MM-DD format (or YYYY-MM / YYYY if partial)\n\nUse null for any blank or unwritten field, and \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "groom_name": { "type": ["string", "null"] },
+      "groom_birth_date": { "type": ["string", "null"] },
+      "groom_occupation": { "type": ["string", "null"] },
+      "groom_father_name": { "type": ["string", "null"] },
+      "bride_name": { "type": ["string", "null"] },
+      "bride_birth_date": { "type": ["string", "null"] },
+      "bride_father_name": { "type": ["string", "null"] },
+      "bride_consent_note": { "type": ["string", "null"] },
+      "marriage_date": { "type": ["string", "null"] }
+    },
+    "required": [
+      "groom_name",
+      "groom_birth_date",
+      "groom_occupation",
+      "groom_father_name",
+      "bride_name",
+      "bride_birth_date",
+      "bride_father_name",
+      "bride_consent_note",
+      "marriage_date"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Two-page county marriage record spread; task targets left page (p. 418, #11973) with small cursive paleography details."
+}

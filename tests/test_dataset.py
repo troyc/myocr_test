@@ -15,9 +15,12 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 class TestDatasetIntegrity(unittest.TestCase):
     def test_validate_dataset_zero_errors(self) -> None:
-        report = validate_dataset(REPO_ROOT, require_tasks=False)
+        report = validate_dataset(REPO_ROOT, require_tasks=True)
         self.assertEqual(report.errors, [])
+        self.assertEqual(report.warnings, [])
         self.assertEqual(report.total_docs, 40)
+        self.assertEqual(report.tasks_count, 40)
+        self.assertEqual(report.ground_truth_count, 40)
         self.assertEqual(
             report.by_difficulty,
             {"easy": 8, "extreme": 8, "hard": 12, "medium": 12},

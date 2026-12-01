@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_05",
+  "image_file": "doc_05.jpg",
+  "difficulty": "easy",
+  "medium": "photographic",
+  "archetype": "field_extraction",
+  "prompt": "Read the companion bronze cemetery plaque in this photograph and extract the following fields:\n- family_surname: the shared surname inscribed in large letters at the top center\n- left_person_name: full name of the person on the left plate, combining their inscribed given/middle name with the shared surname (e.g., 'First M. Surname')\n- left_person_birth_date: birth date on the left plate in YYYY-MM-DD format (or YYYY-MM / YYYY if partial)\n- left_person_death_date: death date on the left plate in YYYY-MM-DD format (or null if no death date plate is attached)\n- right_person_name: full name of the person on the right plate, combining their inscribed given/middle name with the shared surname\n- right_person_birth_date: birth date on the right plate in YYYY-MM-DD format (or YYYY-MM / YYYY if partial)\n- right_person_death_date: death date on the right plate in YYYY-MM-DD format (or null if no death date plate is attached)\n- central_wreath_inscription: the text inscribed inside the central wreath emblem between the two name plates\n\nUse null for any blank or unwritten field, and \"[illegible]\" for any truly unreadable glyph.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "family_surname": { "type": ["string", "null"] },
+      "left_person_name": { "type": ["string", "null"] },
+      "left_person_birth_date": { "type": ["string", "null"] },
+      "left_person_death_date": { "type": ["string", "null"] },
+      "right_person_name": { "type": ["string", "null"] },
+      "right_person_birth_date": { "type": ["string", "null"] },
+      "right_person_death_date": { "type": ["string", "null"] },
+      "central_wreath_inscription": { "type": ["string", "null"] }
+    },
+    "required": [
+      "family_surname",
+      "left_person_name",
+      "left_person_birth_date",
+      "left_person_death_date",
+      "right_person_name",
+      "right_person_birth_date",
+      "right_person_death_date",
+      "central_wreath_inscription"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "Companion bronze plaque with shared surname, two individual plates, central wreath inscription, and one uninscribed death date space."
+}

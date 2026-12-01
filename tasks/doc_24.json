@@ -1,0 +1,49 @@
+{
+  "doc_id": "doc_24",
+  "image_file": "doc_24.jpg",
+  "difficulty": "medium",
+  "medium": "printed",
+  "archetype": "needle_search",
+  "prompt": "Search the newspaper clipping for any notice mentioning a person with the surname 'Lovell'. For each matching notice, extract 'name' (including title such as 'Miss' if printed), 'residence' (town/city named), 'street' (street name where the incident occurred), 'day_of_week' (day mentioned), and 'notice_text' (the full verbatim text of that notice, unwrapping line-break hyphens). Use null for blank or unwritten fields, \"[illegible]\" for truly unreadable glyphs, and YYYY-MM-DD (or YYYY-MM / YYYY if partial) for any dates.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "residence": {
+              "type": "string"
+            },
+            "street": {
+              "type": "string"
+            },
+            "day_of_week": {
+              "type": "string"
+            },
+            "notice_text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "residence",
+            "street",
+            "day_of_week",
+            "notice_text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "entries"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "1919 newspaper clipping needle search for Lovell notice."
+}

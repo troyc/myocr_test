@@ -1,0 +1,56 @@
+{
+  "doc_id": "doc_40",
+  "image_file": "doc_40.jpg",
+  "difficulty": "medium",
+  "medium": "handwritten",
+  "archetype": "field_extraction",
+  "prompt": "Extract the following fields from this handwritten certificate of death: deceased's full name, date of death (formatted as YYYY-MM-DD), age in years (integer), occupation (item 8a), father's name, mother's maiden name, primary cause of death (item 17), contributory/secondary cause of death (item 17), and place of burial (item 19). Return null for any blank or unwritten field, and use \"[illegible]\" only for truly unreadable text.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "deceased_name": {
+        "type": "string"
+      },
+      "date_of_death": {
+        "type": "string"
+      },
+      "age_years": {
+        "type": "integer"
+      },
+      "occupation": {
+        "type": "string"
+      },
+      "father_name": {
+        "type": "string"
+      },
+      "mother_maiden_name": {
+        "type": "string"
+      },
+      "cause_of_death": {
+        "type": "string"
+      },
+      "contributory_cause": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "burial_place": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "deceased_name",
+      "date_of_death",
+      "age_years",
+      "occupation",
+      "father_name",
+      "mother_maiden_name",
+      "cause_of_death",
+      "contributory_cause",
+      "burial_place"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "1920 Tennessee death certificate with cursive medical cause, overwritten printed '191_' year digits, and blank contributory cause."
+}

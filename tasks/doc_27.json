@@ -1,0 +1,53 @@
+{
+  "doc_id": "doc_27",
+  "image_file": "doc_27.png",
+  "difficulty": "hard",
+  "medium": "handwritten",
+  "archetype": "field_extraction",
+  "prompt": "Extract the following fields from this West Virginia Certificate of Death (#6145): `deceased_name` (item 2), `date_of_death` (item 16), `date_of_birth` (item 6), `spouse_name` (item 5a), `father_name` (item 10), `mother_maiden_name` (item 12), `primary_cause_of_death` (the primary/beginning cause only, excluding the contributory cause and duration), `informant_name` (item 14, name only without address), and `place_of_burial` (item 19). Format all dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial). Use null for any blank/unwritten field and \"[illegible]\" for any truly unreadable glyphs.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "deceased_name": {
+        "type": ["string", "null"]
+      },
+      "date_of_death": {
+        "type": ["string", "null"]
+      },
+      "date_of_birth": {
+        "type": ["string", "null"]
+      },
+      "spouse_name": {
+        "type": ["string", "null"]
+      },
+      "father_name": {
+        "type": ["string", "null"]
+      },
+      "mother_maiden_name": {
+        "type": ["string", "null"]
+      },
+      "primary_cause_of_death": {
+        "type": ["string", "null"]
+      },
+      "informant_name": {
+        "type": ["string", "null"]
+      },
+      "place_of_burial": {
+        "type": ["string", "null"]
+      }
+    },
+    "required": [
+      "deceased_name",
+      "date_of_death",
+      "date_of_birth",
+      "spouse_name",
+      "father_name",
+      "mother_maiden_name",
+      "primary_cause_of_death",
+      "informant_name",
+      "place_of_burial"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "West Virginia Certificate of Death #6145 (Harrison County, Clay District, Shinnston, 1928)."
+}

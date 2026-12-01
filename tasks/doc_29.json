@@ -1,0 +1,62 @@
+{
+  "doc_id": "doc_29",
+  "image_file": "doc_29.jpg",
+  "difficulty": "hard",
+  "medium": "handwritten",
+  "archetype": "transcription",
+  "prompt": "Transcribe verbatim the entire Marriage Bond on the right-hand page (page 235), starting from the heading \"MARRIAGE BOND.\" through the attestation and all signatures at the bottom (\"Attest. ... Clerk Nelson County Court.\" and the right-hand signatures). Also populate the `anchors` object with `principal`, `bride`, `surety_1`, `surety_2`, `bond_date` (in YYYY-MM-DD format, or YYYY-MM/YYYY if partial), `bond_amount`, `place` (town and county as written), and `clerk`. Use null for any blank/unwritten field and \"[illegible]\" for any truly unreadable glyphs.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "transcription": {
+        "type": "string"
+      },
+      "anchors": {
+        "type": "object",
+        "properties": {
+          "principal": {
+            "type": ["string", "null"]
+          },
+          "bride": {
+            "type": ["string", "null"]
+          },
+          "surety_1": {
+            "type": ["string", "null"]
+          },
+          "surety_2": {
+            "type": ["string", "null"]
+          },
+          "bond_date": {
+            "type": ["string", "null"]
+          },
+          "bond_amount": {
+            "type": ["string", "null"]
+          },
+          "place": {
+            "type": ["string", "null"]
+          },
+          "clerk": {
+            "type": ["string", "null"]
+          }
+        },
+        "required": [
+          "principal",
+          "bride",
+          "surety_1",
+          "surety_2",
+          "bond_date",
+          "bond_amount",
+          "place",
+          "clerk"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "transcription",
+      "anchors"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "1866 Nelson County, Kentucky Marriage Bond on right-hand page (page 235)."
+}

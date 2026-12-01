@@ -1,0 +1,85 @@
+{
+  "doc_id": "doc_30",
+  "archetype": "table_household",
+  "expected": {
+    "rows": [
+      {
+        "date": "1790-08-10",
+        "name": "James Clark",
+        "whites_above_16": 1,
+        "blacks_above_16": null,
+        "blacks_under_16": null,
+        "horses": 2,
+        "stud_horses": null,
+        "rates": null
+      },
+      {
+        "date": "1790-08-11",
+        "name": "William Curlit",
+        "whites_above_16": 1,
+        "blacks_above_16": null,
+        "blacks_under_16": null,
+        "horses": 1,
+        "stud_horses": null,
+        "rates": null
+      },
+      {
+        "date": "1790-08-12",
+        "name": "Abel Crosley",
+        "whites_above_16": 2,
+        "blacks_above_16": null,
+        "blacks_under_16": null,
+        "horses": 3,
+        "stud_horses": null,
+        "rates": null
+      },
+      {
+        "date": "1790-08-13",
+        "name": "Jeremiah Claypole",
+        "whites_above_16": 2,
+        "blacks_above_16": 2,
+        "blacks_under_16": 2,
+        "horses": 9,
+        "stud_horses": null,
+        "rates": null
+      },
+      {
+        "date": "1790-08-13",
+        "name": "George Coon",
+        "whites_above_16": 1,
+        "blacks_above_16": null,
+        "blacks_under_16": null,
+        "horses": 3,
+        "stud_horses": null,
+        "rates": null
+      },
+      {
+        "date": "1790-08-13",
+        "name": "Peter Carbaugh",
+        "whites_above_16": 1,
+        "blacks_above_16": null,
+        "blacks_under_16": null,
+        "horses": 2,
+        "stud_horses": null,
+        "rates": null
+      }
+    ]
+  },
+  "acceptable_variants": {
+    "rows[2].name": [
+      "Abel Croſley"
+    ],
+    "rows[3].name": [
+      "Jeremiah Claypool",
+      "Jeremiah Claypoole"
+    ]
+  },
+  "anchors": [
+    "Abel Crosley",
+    "1790-08-12",
+    "Jeremiah Claypole"
+  ],
+  "case_sensitive": false,
+  "verified_by": "visual_inspection",
+  "notes": "Verified from zoomed crops of page 5. 'Abel Crosley' uses 18th-century long-s ('Croſley'). Dashed cells indicate zero/none and map to null."
+}

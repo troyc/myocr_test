@@ -1,0 +1,66 @@
+{
+  "doc_id": "doc_32",
+  "image_file": "doc_32.jpg",
+  "difficulty": "extreme",
+  "medium": "handwritten",
+  "archetype": "transcription",
+  "prompt": "Examine the left-hand page (page 410) of this will and probate ledger. Transcribe verbatim the probate court order recorded below Abraham Good's will and its three witness signatures, beginning with \"At a Court held for Hampshire County\" and ending with \"John B White C C\". Join wrapped lines within the main paragraph with single spaces (rejoining hyphenated line breaks such as \"adminis- tration\" into one word) and preserve \"Teste\" and \"John B White C C\" at the end. Also extract the requested anchor fields. Format dates as YYYY-MM-DD (or YYYY-MM/YYYY if partial), use null for any blank/unwritten fields, and use \"[illegible]\" only for truly unreadable glyphs.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "transcription": {
+        "type": "string"
+      },
+      "anchors": {
+        "type": "object",
+        "properties": {
+          "court_county": {
+            "type": "string"
+          },
+          "probate_date": {
+            "type": "string"
+          },
+          "testator": {
+            "type": "string"
+          },
+          "proving_witness": {
+            "type": "string"
+          },
+          "executor_refused": {
+            "type": "string"
+          },
+          "widow": {
+            "type": "string"
+          },
+          "administrator": {
+            "type": "string"
+          },
+          "bond_penalty": {
+            "type": "string"
+          },
+          "clerk": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "court_county",
+          "probate_date",
+          "testator",
+          "proving_witness",
+          "executor_refused",
+          "widow",
+          "administrator",
+          "bond_penalty",
+          "clerk"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "transcription",
+      "anchors"
+    ],
+    "additionalProperties": false
+  },
+  "notes": "1840 Virginia county probate court order recorded below Abraham Good's 1833 will on page 410."
+}
