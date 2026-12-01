@@ -164,6 +164,7 @@ def render_comparison(summaries: list[RunSummary], console: Console) -> None:
     tbl.add_column("Run ID", style="cyan")
     tbl.add_column("Runner")
     tbl.add_column("Model")
+    tbl.add_column("Effort")
     tbl.add_column("Mode")
     tbl.add_column("Overall", justify="right")
     tbl.add_column("Handwritten", justify="right")
@@ -183,6 +184,7 @@ def render_comparison(summaries: list[RunSummary], console: Console) -> None:
             s.run_id,
             s.runner,
             s.model,
+            s.effort or "default",
             s.mode,
             f"[bold]{s.overall_score:.2f}[/bold]",
             f"{s.handwritten_score:.1f}" if s.handwritten_score is not None else "-",
@@ -202,8 +204,8 @@ def format_comparison_markdown(summaries: list[RunSummary]) -> str:
     lines = [
         "# ocrbench Leaderboard Comparison",
         "",
-        "| Run ID | Runner | Model | Mode | Overall | Handwritten | Printed/Photo | Easy | Medium | Hard | Extreme | Parse% | Mean Latency |",
-        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Run ID | Runner | Model | Effort | Mode | Overall | Handwritten | Printed/Photo | Easy | Medium | Hard | Extreme | Parse% | Mean Latency |",
+        "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for s in sorted(summaries, key=lambda x: x.overall_score, reverse=True):
         def _d(k: str) -> str:
@@ -212,7 +214,7 @@ def format_comparison_markdown(summaries: list[RunSummary]) -> str:
         hw = f"{s.handwritten_score:.1f}" if s.handwritten_score is not None else "-"
         pr = f"{s.printed_photo_score:.1f}" if s.printed_photo_score is not None else "-"
         lines.append(
-            f"| `{s.run_id}` | {s.runner} | {s.model} | {s.mode} | **{s.overall_score:.2f}** | "
+            f"| `{s.run_id}` | {s.runner} | {s.model} | {s.effort or 'default'} | {s.mode} | **{s.overall_score:.2f}** | "
             f"{hw} | {pr} | {_d('easy')} | {_d('medium')} | {_d('hard')} | {_d('extreme')} | "
             f"{s.parse_rate:.1f}% | {s.mean_latency_s:.1f}s |"
         )
