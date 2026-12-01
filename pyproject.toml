@@ -2,7 +2,7 @@
 name = "ocrbench"
 version = "0.1.0"
 description = "Historical OCR and document reading benchmark across agent CLIs"
-readme = "plan.md"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "pillow>=11.0",
