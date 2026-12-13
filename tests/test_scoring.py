@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ocrbench.engine import load_tasks_and_gts, rescore_run
+from ocrbench.engine import discover_runs, load_tasks_and_gts, rescore_run
 from ocrbench.models import RunMeta, RunResult
 from ocrbench.report import (
     format_comparison_markdown,
@@ -209,6 +209,17 @@ class TestArchetypeScoring(unittest.TestCase):
 
             md_cmp = format_comparison_markdown([rescored])
             self.assertIn("Leaderboard", md_cmp)
+            self.assertIn("| 1 | `unit_test_run` |", md_cmp)
+
+            unscored_dir = Path(tmp) / "results" / "in_progress_run"
+            unscored_dir.mkdir(parents=True)
+            (unscored_dir / "meta.json").write_text("{}")
+            (Path(tmp) / "results" / "not_a_run").mkdir()
+            run_dir.rename(Path(tmp) / "results" / "unit_test_run")
+            scored, unscored = discover_runs(Path(tmp))
+            self.assertEqual([d.name for d in scored], ["unit_test_run"])
+            self.assertEqual([d.name for d in unscored], ["in_progress_run"])
+            self.assertEqual(discover_runs(Path(tmp) / "missing"), ([], []))
 
             csv_path = Path(tmp) / "board.csv"
             write_comparison_csv([rescored], csv_path)

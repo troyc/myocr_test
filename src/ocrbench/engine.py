@@ -55,6 +55,25 @@ def resolve_run_dir(root_dir: Path, run_id_or_path: str) -> Path:
     raise FileNotFoundError(f"Run directory not found for '{run_id_or_path}'")
 
 
+def discover_runs(root_dir: Path) -> tuple[list[Path], list[Path]]:
+    """Find run directories under results/.
+
+    Returns (scored, unscored): runs with a summary.json, and runs that have
+    meta.json but no summary.json yet (in progress, or never scored).
+    """
+    results = root_dir / "results"
+    if not results.is_dir():
+        return [], []
+    scored: list[Path] = []
+    unscored: list[Path] = []
+    for d in sorted(p for p in results.iterdir() if p.is_dir()):
+        if (d / "summary.json").exists():
+            scored.append(d)
+        elif (d / "meta.json").exists():
+            unscored.append(d)
+    return scored, unscored
+
+
 def default_run_id(runner: RunnerName, model: str | None, mode: EvalMode) -> str:
     """Generate a filesystem-safe timestamped run_id."""
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")

@@ -4,6 +4,13 @@ A 40-document historical OCR and archival document-reading benchmark built from 
 
 ## Quick Cheat Sheet
 
+### See the Scores
+
+```bash
+# Ranked leaderboard of every scored run in results/ (also writes results/leaderboard.md)
+uv run ocrbench leaderboard
+```
+
 ### Run the Benchmark (40 Documents)
 
 ```bash
@@ -51,7 +58,10 @@ uv run ocrbench report <run_id> --show-items --out results/<run_id>/report.md
 # Re-score an existing run offline after tuning ground truth or normalizers
 uv run ocrbench score <run_id> --show-items
 
-# Side-by-side leaderboard across multiple runs (+ Markdown & CSV export)
+# Leaderboard with an extra CSV export
+uv run ocrbench leaderboard --csv results/leaderboard.csv
+
+# Side-by-side leaderboard of specific runs (+ Markdown & CSV export)
 uv run ocrbench compare <run_1> <run_2> ... --out leaderboard.md --csv leaderboard.csv
 
 # Validate docs/, manifest.json, tasks/, ground_truth/, and anti-leakage rules

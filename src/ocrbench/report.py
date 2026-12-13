@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import csv
+from datetime import datetime
 from pathlib import Path
 
+from rich import box
 from rich.console import Console
 from rich.table import Table
 
@@ -158,65 +160,96 @@ def format_run_markdown(summary: RunSummary, *, show_items: bool = False) -> str
     return "\n".join(lines)
 
 
+def _model_label(s: RunSummary) -> str:
+    return f"{s.runner} · {s.model}" + (f" · {s.effort}" if s.effort else "")
+
+
+def _diff(s: RunSummary, k: str) -> str:
+    return f"{s.by_difficulty[k].mean_score:.1f}" if k in s.by_difficulty else "-"
+
+
+def _opt(v: float | None) -> str:
+    return f"{v:.1f}" if v is not None else "-"
+
+
+def _ranked(summaries: list[RunSummary]) -> list[RunSummary]:
+    return sorted(summaries, key=lambda x: x.overall_score, reverse=True)
+
+
+_WIDE_LEADERBOARD_MIN_COLS = 140
+
+
 def render_comparison(summaries: list[RunSummary], console: Console) -> None:
-    """Print a side-by-side Rich leaderboard comparing multiple benchmark runs."""
-    tbl = Table(title="ocrbench Leaderboard Comparison")
-    tbl.add_column("Run ID", style="cyan")
-    tbl.add_column("Runner")
-    tbl.add_column("Model")
-    tbl.add_column("Effort")
-    tbl.add_column("Mode")
-    tbl.add_column("Overall", justify="right")
-    tbl.add_column("Handwritten", justify="right")
-    tbl.add_column("Printed", justify="right")
-    tbl.add_column("Easy", justify="right")
-    tbl.add_column("Medium", justify="right")
-    tbl.add_column("Hard", justify="right")
-    tbl.add_column("Extreme", justify="right")
-    tbl.add_column("Parse%", justify="right")
-    tbl.add_column("Mean Lat", justify="right")
+    """Print a side-by-side Rich leaderboard comparing multiple benchmark runs.
 
-    for s in sorted(summaries, key=lambda x: x.overall_score, reverse=True):
-        def _d(k: str) -> str:
-            return f"{s.by_difficulty[k].mean_score:.1f}" if k in s.by_difficulty else "-"
+    Terminals narrower than _WIDE_LEADERBOARD_MIN_COLS get a compact layout:
+    run ID and model stacked in one cell, per-difficulty columns left to the
+    Markdown/CSV exports.
+    """
+    wide = console.width >= _WIDE_LEADERBOARD_MIN_COLS
+    tbl = Table(title="ocrbench Leaderboard", box=box.SIMPLE_HEAVY, padding=(0, 1))
+    tbl.add_column("#", justify="right", no_wrap=True)
+    if wide:
+        tbl.add_column("Run ID", style="cyan", overflow="fold")
+        tbl.add_column("Runner · Model · Effort", overflow="fold")
+        tbl.add_column("Mode", overflow="fold")
+    else:
+        tbl.add_column("Run / Model / Mode", overflow="fold")
+    num_cols = ["Docs", "Overall", "Hand", "Print"]
+    if wide:
+        num_cols += ["Easy", "Med", "Hard", "Extr"]
+    num_cols += ["Parse", "Lat"]
+    for name in num_cols:
+        tbl.add_column(name, justify="right", no_wrap=True, style="bold" if name == "Overall" else None)
 
-        tbl.add_row(
-            s.run_id,
-            s.runner,
-            s.model,
-            s.effort or "default",
-            s.mode,
-            f"[bold]{s.overall_score:.2f}[/bold]",
-            f"{s.handwritten_score:.1f}" if s.handwritten_score is not None else "-",
-            f"{s.printed_photo_score:.1f}" if s.printed_photo_score is not None else "-",
-            _d("easy"),
-            _d("medium"),
-            _d("hard"),
-            _d("extreme"),
-            f"{s.parse_rate:.1f}%",
-            f"{s.mean_latency_s:.1f}s",
-        )
+    for rank, s in enumerate(_ranked(summaries), start=1):
+        if wide:
+            label = [s.run_id, _model_label(s), s.mode]
+        else:
+            label = [f"[cyan]{s.run_id}[/cyan]\n{_model_label(s)}\n[dim]{s.mode}[/dim]"]
+        nums = [
+            str(s.total_items),
+            f"{s.overall_score:.2f}",
+            _opt(s.handwritten_score),
+            _opt(s.printed_photo_score),
+        ]
+        if wide:
+            nums += [_diff(s, k) for k in _DIFF_ORDER]
+        nums += [f"{s.parse_rate:.0f}%", f"{s.mean_latency_s:.1f}s"]
+        tbl.add_row(str(rank), *label, *nums)
+        if not wide:
+            tbl.add_section()
     console.print(tbl)
+    legend = (
+        "Hand = handwritten, Print = printed + photographic, Parse = valid JSON rate, "
+        "Lat = mean latency per doc. Runs with fewer Docs used filters and are not directly comparable."
+    )
+    if not wide:
+        legend += (
+            f" Easy/Medium/Hard/Extreme columns show at {_WIDE_LEADERBOARD_MIN_COLS}+ columns "
+            "and in the Markdown/CSV export."
+        )
+    console.print(f"[dim]{legend}[/dim]")
 
 
 def format_comparison_markdown(summaries: list[RunSummary]) -> str:
     """Format a multi-run comparison leaderboard as Markdown."""
     lines = [
-        "# ocrbench Leaderboard Comparison",
+        "# ocrbench Leaderboard",
         "",
-        "| Run ID | Runner | Model | Effort | Mode | Overall | Handwritten | Printed/Photo | Easy | Medium | Hard | Extreme | Parse% | Mean Latency |",
-        "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        f"_Generated {datetime.now().strftime('%Y-%m-%d %H:%M')} from {len(summaries)} run(s). "
+        "Runs with fewer than the full set of docs used filters and are not directly comparable._",
+        "",
+        "| # | Run ID | Runner | Model | Effort | Mode | Docs | Overall | Handwritten | Printed/Photo "
+        "| Easy | Medium | Hard | Extreme | Parse% | Mean Latency |",
+        "|---:|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
-    for s in sorted(summaries, key=lambda x: x.overall_score, reverse=True):
-        def _d(k: str) -> str:
-            return f"{s.by_difficulty[k].mean_score:.1f}" if k in s.by_difficulty else "-"
-
-        hw = f"{s.handwritten_score:.1f}" if s.handwritten_score is not None else "-"
-        pr = f"{s.printed_photo_score:.1f}" if s.printed_photo_score is not None else "-"
+    for rank, s in enumerate(_ranked(summaries), start=1):
         lines.append(
-            f"| `{s.run_id}` | {s.runner} | {s.model} | {s.effort or 'default'} | {s.mode} | **{s.overall_score:.2f}** | "
-            f"{hw} | {pr} | {_d('easy')} | {_d('medium')} | {_d('hard')} | {_d('extreme')} | "
-            f"{s.parse_rate:.1f}% | {s.mean_latency_s:.1f}s |"
+            f"| {rank} | `{s.run_id}` | {s.runner} | {s.model} | {s.effort or 'default'} | {s.mode} | "
+            f"{s.total_items} | **{s.overall_score:.2f}** | {_opt(s.handwritten_score)} | "
+            f"{_opt(s.printed_photo_score)} | {_diff(s, 'easy')} | {_diff(s, 'medium')} | "
+            f"{_diff(s, 'hard')} | {_diff(s, 'extreme')} | {s.parse_rate:.1f}% | {s.mean_latency_s:.1f}s |"
         )
     lines.append("")
     return "\n".join(lines)

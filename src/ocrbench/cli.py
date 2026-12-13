@@ -11,7 +11,13 @@ from rich.console import Console
 from rich.table import Table
 
 from ocrbench.dataset import validate_dataset
-from ocrbench.engine import execute_benchmark, load_summary, rescore_run, resolve_run_dir
+from ocrbench.engine import (
+    discover_runs,
+    execute_benchmark,
+    load_summary,
+    rescore_run,
+    resolve_run_dir,
+)
 from ocrbench.models import Difficulty, EvalMode, RunnerName
 from ocrbench.report import (
     format_comparison_markdown,
@@ -332,6 +338,35 @@ def compare(
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(format_comparison_markdown(summaries), encoding="utf-8")
         console.print(f"[green]Wrote Markdown leaderboard:[/green] {out}")
+    if csv_out is not None:
+        write_comparison_csv(summaries, csv_out)
+        console.print(f"[green]Wrote CSV leaderboard:[/green] {csv_out}")
+
+
+@app.command()
+def leaderboard(
+    root: Path = typer.Option(Path("."), "--root", help="Benchmark repository root directory"),
+    out: Path = typer.Option(
+        Path("results/leaderboard.md"), "--out", help="Write Markdown leaderboard to this file"
+    ),
+    csv_out: Optional[Path] = typer.Option(None, "--csv", help="Also write a CSV leaderboard"),
+) -> None:
+    """Leaderboard of every scored run under results/ (no run IDs needed)."""
+    scored, unscored = discover_runs(root)
+    if not scored:
+        console.print(f"[yellow]No scored runs found under {root / 'results'}[/yellow]")
+        raise typer.Exit(1)
+    summaries = [load_summary(d) for d in scored]
+    render_comparison(summaries, console)
+    if unscored:
+        names = ", ".join(d.name for d in unscored)
+        console.print(
+            f"[yellow]Skipped {len(unscored)} run(s) with no summary.json "
+            f"(unfinished, or run `ocrbench score <run_id>`):[/yellow] {names}"
+        )
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(format_comparison_markdown(summaries), encoding="utf-8")
+    console.print(f"[green]Wrote Markdown leaderboard:[/green] {out}")
     if csv_out is not None:
         write_comparison_csv(summaries, csv_out)
         console.print(f"[green]Wrote CSV leaderboard:[/green] {csv_out}")
